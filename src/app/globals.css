@@ -1,26 +1,49 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fcf9fa;
+  --foreground: #1f1d1e;
+  --brand: #7a1f4b;
+  --brand-dark: #61163b;
+  --brand-soft: #f7eef2;
+  --line: #e8e1e4;
+  --muted: #6d6769;
+  --gold: #f3e5ab;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --color-brand: var(--brand);
+  --color-brand-dark: var(--brand-dark);
+  --color-brand-soft: var(--brand-soft);
+  --color-line: var(--line);
+  --color-muted: var(--muted);
+  --color-gold: var(--gold);
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+}
+
+html[dir="rtl"] body {
+  font-family: var(--font-tajawal), var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+}
+
+html[dir="rtl"] img:not(.no-flip),
+html[dir="rtl"] .rtl-flip {
+  transform: scaleX(-1);
+}
+
+::selection {
+  background: #ecd7e2;
+  color: #4a1230;
 }
