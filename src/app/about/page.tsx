@@ -28,11 +28,9 @@ export default function AboutPage() {
     <div className="min-h-svh bg-[#1F0209] text-white">
       <section className="relative overflow-hidden bg-[linear-gradient(135deg,#4A0515_0%,#1F0209_100%)] text-white">
         <div className="relative">
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-cover bg-top bg-no-repeat rtl-flip"
-            style={{ backgroundImage: "url('/about-house.jpg')" }}
-          />
+          <div aria-hidden="true" className="absolute inset-0">
+            <Image src="/about-heros.webp" alt="" fill priority unoptimized className="object-cover object-top" sizes="100vw" />
+          </div>
           <div className="relative z-10">
             <HeroHeader active="About Us" />
 
@@ -57,138 +55,236 @@ export default function AboutPage() {
               </div>
             </div>
 
-            <div className="w-full">
-              <Image
-                src="/about-cardxv.png"
-                alt={
-                  ar
-                    ? "خبرة وجودة وثقة الاختصاص الأوروبي"
-                    : "Al Ikhtisas Al Ouroby experience, quality, and trust"
-                }
-                width={1152}
-                height={864}
-                className="block h-auto w-full"
-                priority
-              />
+          </div>
+          {/* Curved bottom */}
+          <div className="relative h-[56px] w-full overflow-hidden sm:h-[80px] lg:h-[100px]">
+            <svg viewBox="0 0 1440 100" preserveAspectRatio="none" className="absolute inset-0 h-full w-full" aria-hidden="true">
+              <path d="M0,100 L0,40 C180,80 360,100 720,70 C1080,40 1260,10 1440,35 L1440,100 Z" fill="#ffffff" />
+              <path d="M0,40 C180,80 360,100 720,70 C1080,40 1260,10 1440,35" fill="none" stroke="rgba(243,229,171,0.55)" strokeWidth="1.5" />
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      {/* PILLARS */}
+      <section className="bg-white px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24">
+        <div className="mx-auto grid max-w-[1400px] gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:gap-14">
+          <div className="relative overflow-hidden rounded-[2rem] min-h-[340px] sm:min-h-[440px]">
+            <Image
+              src="/images/project-3.jpg"
+              alt={ar ? "فيلا حديثة بنوافذ UPVC" : "Modern villa with UPVC windows"}
+              fill
+              quality={95} className="object-cover"
+              sizes="(min-width: 1024px) 45vw, 100vw"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#1A0208]/35 via-transparent to-transparent" />
+            <div className="absolute bottom-6 start-6 rounded-2xl bg-white/92 px-5 py-4 shadow-[0_12px_28px_rgba(0,0,0,0.16)] backdrop-blur-sm">
+              <p className="text-[34px] font-extrabold leading-none tracking-[-0.04em] text-[#8B0A26]">16<span className="text-[#D4A24C]">+</span></p>
+              <p className="mt-1 text-[12px] font-semibold uppercase tracking-[0.18em] text-[#5f5a5c]">{ar ? "عاماً من الخبرة" : "Years of experience"}</p>
+            </div>
+          </div>
+
+          <div>
+            <p className="flex items-center gap-4 text-[11px] font-semibold uppercase tracking-[0.25em] text-[#8B0A26] sm:text-xs">
+              <span className="h-px w-8 bg-[#8B0A26]/50" />
+              {ar ? "لماذا يثق بنا العملاء" : "Why clients trust us"}
+            </p>
+            <h2 className="mt-5 text-[clamp(2rem,4.4vw,3.5rem)] font-extrabold leading-[1.05] tracking-[-0.04em] text-[#1A1A1A]">
+              {ar ? "خبرة وجودة" : "Experience & quality"}
+              <span className="block text-[#8B0A26]">{ar ? "تبني الثقة." : "you can rely on."}</span>
+            </h2>
+            <p className="mt-5 max-w-[560px] text-[16px] leading-[1.9] text-[#555555] sm:text-[17px]">
+              {ar
+                ? "نجمع بين الخبرة الطويلة والمعايير العالمية وخدمة موثوقة لنقدم حلول نوافذ وأبواب تستحق ثقة عملائنا."
+                : "We combine long experience, international standards, and reliable service to deliver window and door solutions our clients can trust."}
+            </p>
+
+            <div className="mt-9 space-y-5">
+              <div className="flex items-start gap-4 border-b border-[#8B0A26]/10 pb-5">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#8B0A26]/[0.08] text-[#8B0A26]">
+                  <Award className="h-6 w-6" strokeWidth={1.7} />
+                </span>
+                <div>
+                  <p className="text-[19px] font-bold text-[#1A1A1A]">{ar ? "الخبرة" : "Experience"}</p>
+                  <p className="mt-1 text-[15px] leading-[1.75] text-[#5d585a]">{ar ? "أكثر من 16 عامًا في السوق القطري." : "More than 16 years in the Qatar market."}</p>
+                </div>
+              </div>
+              <div className="flex items-start gap-4 border-b border-[#8B0A26]/10 pb-5">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#8B0A26]/[0.08] text-[#8B0A26]">
+                  <BadgeCheck className="h-6 w-6" strokeWidth={1.7} />
+                </span>
+                <div>
+                  <p className="text-[19px] font-bold text-[#1A1A1A]">{ar ? "الجودة" : "Quality"}</p>
+                  <p className="mt-1 text-[15px] leading-[1.75] text-[#5d585a]">{ar ? "معايير عالمية ومواد موثوقة تدوم طويلاً." : "International standards and trusted materials built to last."}</p>
+                </div>
+              </div>
+              <div className="flex items-start gap-4">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#8B0A26]/[0.08] text-[#8B0A26]">
+                  <Handshake className="h-6 w-6" strokeWidth={1.7} />
+                </span>
+                <div>
+                  <p className="text-[19px] font-bold text-[#1A1A1A]">{ar ? "الثقة" : "Trust"}</p>
+                  <p className="mt-1 text-[15px] leading-[1.75] text-[#5d585a]">{ar ? "مئات العملاء الراضين عن نتائجنا وخدمتنا." : "Hundreds of clients satisfied with our results and service."}</p>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
       {/* VALUES */}
-      <section className="bg-[#F4EFEA] px-5 py-16 text-[#1A1A1A] sm:px-8 sm:py-20 lg:px-12 lg:py-24">
+      <section className="bg-[#F4EFEA] px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24">
         <div className="mx-auto max-w-[1400px]">
-          <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-end lg:gap-16">
+          <div className="grid gap-10 lg:grid-cols-[0.42fr_0.58fr] lg:items-start lg:gap-14">
             <div>
               <p className="flex items-center gap-4 text-[11px] font-semibold uppercase tracking-[0.25em] text-[#8B0A26] sm:text-xs">
                 <span className="h-px w-8 bg-[#8B0A26]/50" />
                 {t("aboutPage.valuesEyebrow")}
               </p>
-              <h2 className="mt-5 text-[clamp(2rem,4.5vw,3.7rem)] font-extrabold leading-[1.03] tracking-[-0.04em] text-[#1A1A1A]">
+              <h2 className="mt-5 text-[clamp(2rem,4.5vw,3.6rem)] font-extrabold leading-[1.05] tracking-[-0.04em] text-[#1A1A1A]">
                 {t("aboutPage.valuesTitle")}
-                <span className="block text-[#8B0A26]">
-                  {t("aboutPage.valuesTitle2")}
-                </span>
+                <span className="block text-[#8B0A26]">{t("aboutPage.valuesTitle2")}</span>
               </h2>
+              <p className="mt-6 max-w-[420px] text-[16px] leading-[1.9] text-[#555555] sm:text-[17px]">
+                {t("aboutPage.valuesText")}
+              </p>
+              <div className="mt-8 h-px w-24 bg-[#8B0A26]/25" />
             </div>
-            <p className="max-w-[620px] text-[16px] leading-[1.9] text-[#555555] sm:text-[17px] lg:ms-auto">
-              {t("aboutPage.valuesText")}
-            </p>
-          </div>
 
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
-            {values.map((item) => {
-              const Icon = item.icon;
-              return (
-                <div
-                  key={item.title}
-                  className="rounded-[1.75rem] border border-[#8B0A26]/10 bg-white p-7 shadow-[0_10px_30px_rgba(53,4,14,0.05)]"
-                >
-                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#8B0A26]/[0.08] text-[#8B0A26]">
-                    <Icon className="h-6 w-6" strokeWidth={1.7} />
-                  </span>
-                  <h3 className="mt-5 text-[20px] font-bold tracking-[-0.01em] text-[#1A1A1A]">
-                    {item.title}
-                  </h3>
-                  <p className="mt-3 text-[14px] leading-[1.8] text-[#5d585a]">
-                    {item.text}
-                  </p>
-                </div>
-              );
-            })}
+            <div className="grid gap-4 sm:grid-cols-2">
+              {values.map((item, i) => {
+                const Icon = item.icon;
+                return (
+                  <div
+                    key={item.title}
+                    className="group rounded-[1.5rem] border border-[#8B0A26]/10 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_14px_34px_rgba(53,4,14,0.08)]"
+                  >
+                    <div className="flex items-start justify-between gap-4">
+                      <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#8B0A26] text-white shadow-[0_8px_18px_rgba(139,10,38,0.18)]">
+                        <Icon className="h-5 w-5" strokeWidth={1.8} />
+                      </span>
+                      <span className="font-mono text-[12px] tracking-[0.16em] text-[#8B0A26]/45">0{i + 1}</span>
+                    </div>
+                    <h3 className="mt-5 text-[20px] font-bold tracking-[-0.01em] text-[#1A1A1A]">{item.title}</h3>
+                    <p className="mt-2 text-[15px] leading-[1.8] text-[#5d585a]">{item.text}</p>
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* VISION / MISSION */}
-      <section className="bg-white px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24">
-        <div className="mx-auto grid max-w-[1400px] gap-8 lg:grid-cols-2">
-          <div className="rounded-[2rem] bg-[#F8F4F2] p-8 sm:p-10">
-            <div className="flex items-center gap-4">
-              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#8B0A26] text-white">
-                <Eye className="h-6 w-6" strokeWidth={1.7} />
-              </span>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#8B0A26]">
-                {t("aboutPage.vision")}
+      {/* MISSION / VISION */}
+      <section className="relative overflow-hidden bg-[#35040e] px-5 py-16 text-white sm:px-8 sm:py-20 lg:px-12 lg:py-24">
+        <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+          <div className="absolute -left-20 top-10 h-64 w-64 rounded-full bg-[#E11D48]/15 blur-[100px]" />
+          <div className="absolute right-0 top-0 h-full w-[28%] bg-white/[0.03]" />
+        </div>
+
+        <div className="relative mx-auto max-w-[1400px]">
+          <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-end lg:gap-14">
+            <div>
+              <p className="flex items-center gap-4 text-[11px] font-semibold uppercase tracking-[0.25em] text-[#F3E5AB]/90 sm:text-xs">
+                <span className="h-px w-8 bg-[#F3E5AB]/60" />
+                {ar ? "رؤيتنا ورسالتنا" : "Our Vision & Mission"}
               </p>
+              <h2 className="mt-5 text-[clamp(2rem,4.5vw,3.8rem)] font-extrabold leading-[1.05] tracking-[-0.04em] text-white">
+                {ar ? "غاية واضحة" : "A clear purpose."}
+                <span className="block text-[#F3E5AB]">{ar ? "ومعايير لا نتنازل عنها." : "Standards we never compromise."}</span>
+              </h2>
             </div>
-            <p className="mt-6 max-w-[520px] text-[18px] leading-[1.9] text-[#3f3a3c] sm:text-[20px]">
-              {t("aboutPage.visionText")}
+            <p className="max-w-[560px] text-[16px] leading-[1.9] text-white/70 sm:text-[17px] lg:justify-self-end">
+              {ar
+                ? "نؤمن بأن النوافذ والأبواب ليست مجرد تفاصيل، بل جزء أساسي من راحة المكان وجماله وجودة العيش فيه."
+                : "We believe windows and doors are more than details — they shape comfort, beauty, and the quality of everyday living."}
             </p>
           </div>
-          <div className="rounded-[2rem] bg-[#35040E] p-8 text-white sm:p-10">
-            <div className="flex items-center gap-4">
-              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/10 text-[#F3E5AB]">
-                <Target className="h-6 w-6" strokeWidth={1.7} />
-              </span>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#F3E5AB]/90">
-                {t("aboutPage.mission")}
-              </p>
+
+          <div className="mt-12 grid gap-6 lg:grid-cols-2">
+            <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.04] p-7 backdrop-blur-sm sm:p-9">
+              <div className="absolute -end-4 -top-8 text-[120px] font-extrabold leading-none text-white/[0.04]">01</div>
+              <div className="relative">
+                <div className="flex items-center gap-4">
+                  <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#F3E5AB] text-[#35040e]">
+                    <Eye className="h-6 w-6" strokeWidth={1.8} />
+                  </span>
+                  <div>
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#F3E5AB]/80">{ar ? "الرؤية" : "Vision"}</p>
+                    <h3 className="mt-1 text-[30px] font-bold tracking-[-0.02em] text-white">{ar ? "رؤيتنا" : "Our Vision"}</h3>
+                  </div>
+                </div>
+                <p className="mt-7 max-w-[500px] text-[18px] leading-[1.95] text-white/78 sm:text-[20px]">
+                  {t("aboutPage.visionText")}
+                </p>
+                <div className="mt-8 h-px w-full bg-gradient-to-r from-[#F3E5AB]/35 to-transparent rtl:bg-gradient-to-l" />
+                <p className="mt-5 text-[13px] font-medium tracking-[0.08em] text-white/45">{ar ? "نحو الريادة في حلول UPVC" : "Toward leadership in UPVC solutions"}</p>
+              </div>
             </div>
-            <p className="mt-6 max-w-[520px] text-[18px] leading-[1.9] text-white/82 sm:text-[20px]">
-              {t("aboutPage.missionText")}
-            </p>
+
+            <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.08)_0%,rgba(255,255,255,0.03)_100%)] p-7 sm:p-9">
+              <div className="absolute -end-4 -top-8 text-[120px] font-extrabold leading-none text-white/[0.04]">02</div>
+              <div className="relative">
+                <div className="flex items-center gap-4">
+                  <span className="flex h-14 w-14 items-center justify-center rounded-2xl border border-[#F3E5AB]/30 bg-[#F3E5AB]/10 text-[#F3E5AB]">
+                    <Target className="h-6 w-6" strokeWidth={1.8} />
+                  </span>
+                  <div>
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#F3E5AB]/80">{ar ? "الرسالة" : "Mission"}</p>
+                    <h3 className="mt-1 text-[30px] font-bold tracking-[-0.02em] text-white">{ar ? "مهمتنا" : "Our Mission"}</h3>
+                  </div>
+                </div>
+                <p className="mt-7 max-w-[500px] text-[18px] leading-[1.95] text-white/78 sm:text-[20px]">
+                  {t("aboutPage.missionText")}
+                </p>
+                <div className="mt-8 h-px w-full bg-gradient-to-r from-[#F3E5AB]/35 to-transparent rtl:bg-gradient-to-l" />
+                <p className="mt-5 text-[13px] font-medium tracking-[0.08em] text-white/45">{ar ? "جودة تُرى وتُحس كل يوم" : "Quality you see and feel every day"}</p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
       {/* CTA */}
-      <section className="relative overflow-hidden bg-[linear-gradient(135deg,#4A0515_0%,#1F0209_100%)] px-5 py-16 sm:px-8 sm:py-20 lg:px-12">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-16 top-0 h-72 w-72 rounded-full bg-[#E11D48]/20 blur-[100px]"
-        />
-        <div className="relative mx-auto flex max-w-[1400px] flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
-          <div className="max-w-[720px]">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-[#F3E5AB]/90 sm:text-xs">
-              {t("nav.contact")}
-            </p>
-            <h2 className="mt-5 text-[clamp(2rem,4.6vw,3.8rem)] font-extrabold leading-[1.05] tracking-[-0.04em] text-white">
-              {t("aboutPage.ctaTitle")}
-            </h2>
-            <p className="mt-5 max-w-[560px] text-[15px] leading-[1.85] text-white/75 sm:text-[17px]">
-              {t("aboutPage.ctaText")}
-            </p>
-          </div>
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-            <Link
-              href="/contact"
-              className="group inline-flex items-center justify-center gap-2.5 rounded-full border border-[#ff5c7a]/50 bg-[#C20E32] px-7 py-4 text-sm font-semibold text-white shadow-[0_12px_36px_rgba(194,14,50,0.35)] transition-all hover:scale-[1.02] hover:bg-[#E11D48]"
-            >
-              {t("cta.button")}
-              <ArrowRight
-                className="h-4 w-4 transition-transform group-hover:translate-x-1 rtl:rotate-180"
-                strokeWidth={2.2}
-              />
-            </Link>
-            <a
-              href="tel:+97444515215"
-              className="inline-flex items-center justify-center gap-2.5 rounded-full border border-white/35 px-7 py-4 text-sm font-semibold text-white transition-colors hover:bg-white/10"
-              dir="ltr"
-            >
-              <Phone className="h-4 w-4 text-[#F3E5AB]" strokeWidth={1.8} />
-              +974 4451 5215
-            </a>
+      <section className="bg-white px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24">
+        <div className="mx-auto max-w-[1400px]">
+          <div className="relative overflow-hidden rounded-[2rem] border border-[#8B0A26]/10 bg-[#FBF7F5] px-6 py-10 sm:px-10 sm:py-12 lg:px-14 lg:py-14">
+            <div className="pointer-events-none absolute -end-16 -top-16 h-56 w-56 rounded-full bg-[#8B0A26]/[0.05]" aria-hidden="true" />
+            <div className="pointer-events-none absolute -bottom-10 start-10 h-32 w-32 rounded-full bg-[#F3E5AB]/40 blur-2xl" aria-hidden="true" />
+
+            <div className="relative grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end lg:gap-10">
+              <div className="max-w-[760px]">
+                <p className="flex items-center gap-4 text-[11px] font-semibold uppercase tracking-[0.25em] text-[#8B0A26] sm:text-xs">
+                  <span className="h-px w-8 bg-[#8B0A26]/50" />
+                  {ar ? "ابدأ مشروعك معنا" : "Start your project with us"}
+                </p>
+                <h2 className="mt-5 text-[clamp(2rem,4.8vw,3.8rem)] font-extrabold leading-[1.05] tracking-[-0.04em] text-[#1A1A1A]">
+                  {ar ? "جاهز لتحويل مساحتك؟" : "Ready to transform your space?"}
+                  <span className="block text-[#8B0A26]">{ar ? "دعنا نساعدك." : "Let us help."}</span>
+                </h2>
+                <p className="mt-5 max-w-[560px] text-[16px] leading-[1.9] text-[#555555] sm:text-[17px]">
+                  {t("aboutPage.ctaText")}
+                </p>
+              </div>
+
+              <div className="flex flex-col gap-4 sm:flex-row lg:flex-col lg:items-stretch">
+                <Link
+                  href="/contact"
+                  className="group inline-flex items-center justify-center gap-3 rounded-full bg-[#8B0A26] px-8 py-4 text-[15px] font-semibold text-white shadow-[0_12px_28px_rgba(139,10,38,0.22)] transition-all hover:-translate-y-0.5 hover:bg-[#A30D2D]"
+                >
+                  {t("cta.button")}
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1 rtl:rotate-180" strokeWidth={2.2} />
+                </Link>
+                <a
+                  href="tel:+97444515215"
+                  className="inline-flex items-center justify-center gap-3 rounded-full border border-[#8B0A26]/20 bg-white px-8 py-4 text-[15px] font-semibold text-[#1A1A1A] transition-colors hover:border-[#8B0A26]/40"
+                  dir="ltr"
+                >
+                  <Phone className="h-4 w-4 text-[#8B0A26]" strokeWidth={1.8} />
+                  +974 4451 5215
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </section>

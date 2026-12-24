@@ -59,7 +59,7 @@ export default function AboutFeatureCard() {
             {/* Left Image */}
             <div className="relative h-[210px] overflow-hidden rounded-[20px] shadow-[0_8px_20px_rgba(0,0,0,0.12)] sm:h-[240px] lg:h-[190px]">
               <Image
-                src="/about-house.jpg"
+                src="/about-heros.webp"
                 alt="Modern windows and doors"
                 fill
                 className="object-cover"

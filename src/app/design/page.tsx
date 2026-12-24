@@ -5,6 +5,7 @@ import { useState } from "react";
 import { ArrowRight, Layers, Palette, Ruler, SquareStack } from "lucide-react";
 import HeroHeader from "@/components/HeroHeader";
 import SiteFooter from "@/components/SiteFooter";
+import CtaSection from "@/components/CtaSection";
 import { useLang } from "@/lib/i18n";
 
 const steps = [
@@ -144,7 +145,8 @@ export default function DesignPage() {
                     alt="Modern UPVC window showcase"
                     fill
                     priority
-                    className="object-contain drop-shadow-[0_30px_55px_rgba(0,0,0,0.45)]"
+                    unoptimized
+                    className="no-flip object-contain drop-shadow-[0_30px_55px_rgba(0,0,0,0.45)]"
                     sizes="(min-width: 1024px) 58vw, 100vw"
                   />
                 </div>
@@ -226,39 +228,22 @@ export default function DesignPage() {
               </div>
             </div>
 
-            <div className="relative overflow-hidden rounded-[2rem] border border-[#e7dddf] bg-[linear-gradient(180deg,#fbf6f7_0%,#efe6e8_100%)] p-6 sm:p-8">
-              <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 h-[70%] w-[70%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/70 blur-2xl" />
-              <div className="relative flex items-center justify-between gap-4">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[#8B0A26]">{t("design.preview")}</p>
-                <span className="inline-flex items-center gap-2 rounded-full bg-white/90 px-3 py-1.5 text-[12px] text-[#4a4446] shadow-sm">
-                  <span className="h-3 w-3 rounded-full border border-black/10" style={{ background: color.swatch }} />
-                  {color.name}
-                </span>
-              </div>
-
-              <div className="relative mt-6 flex items-center justify-center px-2 py-4 sm:py-8">
-                <div className="relative aspect-[4/3] w-full max-w-[720px]">
-                  <Image
-                    key={`${type}-${style}-${color.name}-${selectedSize}`}
-                    src={previewImage}
-                    alt={`${type} in ${color.name}`}
-                    fill
-                    className="object-contain drop-shadow-[0_24px_40px_rgba(34,24,28,0.2)]"
-                    sizes="(min-width: 1024px) 42vw, 92vw"
-                  />
-                </div>
-              </div>
-
-              <div className="relative mt-6 grid grid-cols-3 gap-3 border-t border-black/[0.07] pt-5 text-center">
-                <Meta label={t("design.type")} value={type} />
-                <Meta label={t("design.style")} value={style} />
-                <Meta label={t("design.size")} value={`${width} × ${height} cm`} mono />
-              </div>
+            <div className="relative min-h-[420px] overflow-hidden rounded-[2rem] border border-[#e7dddf] bg-[#efe6e8] sm:min-h-[560px] lg:min-h-[720px]">
+              <Image
+                key={`${type}-${style}-${color.name}-${selectedSize}`}
+                src={previewImage}
+                alt={`${type} in ${color.name}`}
+                fill
+                unoptimized
+                className="object-cover"
+                sizes="(min-width: 1024px) 50vw, 100vw"
+              />
             </div>
           </div>
         </div>
       </section>
 
+      <CtaSection />
       <SiteFooter />
     </div>
   );

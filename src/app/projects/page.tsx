@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import HeroHeader from "@/components/HeroHeader";
 import SiteFooter from "@/components/SiteFooter";
+import CtaSection from "@/components/CtaSection";
 import { projects } from "@/lib/projects";
 import { useLang } from "@/lib/i18n";
 
@@ -44,13 +45,14 @@ export default function ProjectsPage() {
       <main>
         <section className="relative overflow-hidden bg-white">
           <div className="pointer-events-none absolute end-0 top-0 hidden w-[62%] lg:block">
-            <Image
-              src="/projects-herod.jpg"
+            <Image 
+              src="/zxcv.webp"
               alt=""
+              width={2200}
+              height={2200}
               aria-hidden="true"
-              width={1600}
-              height={1000}
               priority
+              unoptimized
               className="h-auto w-full object-cover object-top"
               sizes="62vw"
             />
@@ -109,7 +111,7 @@ export default function ProjectsPage() {
                   className="group relative overflow-hidden rounded-[1.75rem] bg-[#e9e2e5] shadow-[0_10px_30px_rgba(26,2,8,0.08)]"
                 >
                   <div className="relative aspect-[4/3.35] min-h-[280px]">
-                    <Image
+                    <Image 
                       src={project.image}
                       alt={project.alt}
                       fill
@@ -124,19 +126,24 @@ export default function ProjectsPage() {
                       <h2 className="mt-3 text-[24px] font-bold tracking-[-0.02em] text-white">
                         {project.title}
                       </h2>
-                      <p className="mt-1 text-[14px] text-white/80">{project.location}</p>
+                      <p className="mt-1 text-[14px] text-white/80">
+                        {project.location}
+                      </p>
                     </div>
                   </div>
                 </Link>
               ))}
             </div>
             {visible.length === 0 && (
-              <p className="py-16 text-center text-[#6d6769]">{t("projectsPage.empty")}</p>
+              <p className="py-16 text-center text-[#6d6769]">
+                {t("projectsPage.empty")}
+              </p>
             )}
           </div>
         </section>
       </main>
 
+      <CtaSection />
       <SiteFooter />
     </div>
   );

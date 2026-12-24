@@ -33,7 +33,7 @@ export default function SiteHeader({ dark = false }: { dark?: boolean }) {
           onClick={() => setOpen(false)}
         >
           <Image
-            src="/al-ikhtisas-logos.png"
+            src="/logo.webp"
             alt="Al Ikhtisas Al Ouroby for Engineering & Building"
             width={335}
             height={491}

@@ -36,12 +36,12 @@ export default function HeroHeader({ active = "Home" }: { active?: string }) {
         <div className="flex min-w-0 items-center justify-center lg:justify-start">
           <Link href="/" className="flex shrink-0 items-center" aria-label="Al Ikhtisas Al Ouroby - Home">
             <Image
-              src="/al-ikhtisas-logos.png"
+              src="/logo.webp"
               alt="Al Ikhtisas Al Ouroby"
               width={335}
               height={491}
               priority
-              className="no-flip h-[56px] w-auto drop-shadow-[0_4px_14px_rgba(0,0,0,0.45)] sm:h-[64px] lg:h-[70px]"
+              className="no-flip h-[56px] w-auto brightness-0 invert drop-shadow-[0_4px_14px_rgba(0,0,0,0.45)] sm:h-[64px] lg:h-[70px]"
             />
           </Link>
         </div>
@@ -84,10 +84,10 @@ export default function HeroHeader({ active = "Home" }: { active?: string }) {
 
           <a
             href="tel:+97444515215"
-            className="hidden items-center gap-2 rounded-full border border-white/40 bg-white/[0.04] px-4 py-2.5 text-[13px] font-semibold tracking-wide backdrop-blur-md transition-all hover:border-white/80 hover:bg-white/10 sm:px-5 lg:inline-flex"
+            className="hidden items-center gap-2 rounded-full border border-white/40 bg-white/[0.04] px-4 py-2.5 text-[13px] font-semibold tracking-wide text-white backdrop-blur-md transition-all hover:border-white/80 hover:bg-white/10 sm:px-5 lg:inline-flex"
             dir="ltr"
           >
-            <Phone className="h-4 w-4 text-gold" strokeWidth={1.8} />
+            <Phone className="h-4 w-4 text-white" strokeWidth={1.8} />
             <span className="whitespace-nowrap">+974 4451 5215</span>
           </a>
 
@@ -101,7 +101,7 @@ export default function HeroHeader({ active = "Home" }: { active?: string }) {
           <div className="flex h-full flex-col px-6 py-6 sm:px-8">
             <div className="flex items-center justify-between">
               <Link href="/" onClick={() => setMenuOpen(false)} aria-label="Home">
-                <Image src="/al-ikhtisas-logos.png" alt="Al Ikhtisas Al Ouroby" width={335} height={491} className="no-flip h-[56px] w-auto" />
+                <Image src="/logo.webp" alt="Al Ikhtisas Al Ouroby" width={335} height={491} className="no-flip h-[56px] w-auto brightness-0 invert" />
               </Link>
               <button
                 type="button"
@@ -136,7 +136,7 @@ export default function HeroHeader({ active = "Home" }: { active?: string }) {
 
             <div className="mt-8 border-t border-white/10 pt-6">
               <a href="tel:+97444515215" className="inline-flex items-center gap-3 text-[16px] font-medium text-white" dir="ltr">
-                <Phone className="h-5 w-5 text-gold" strokeWidth={1.8} />
+                <Phone className="h-5 w-5 text-white" strokeWidth={1.8} />
                 +974 4451 5215
               </a>
               <button
@@ -154,3 +154,4 @@ export default function HeroHeader({ active = "Home" }: { active?: string }) {
     </>
   );
 }
+

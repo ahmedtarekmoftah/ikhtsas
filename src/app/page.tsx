@@ -74,7 +74,17 @@ export default function Home() {
     <div className="min-h-svh bg-[#1A0208] text-white">
       {/* HERO */}
       <section id="home" className="relative flex min-h-svh w-full flex-col overflow-hidden bg-[#35040e] sm:aspect-[16/9] sm:min-h-0">
-        <div aria-hidden="true" className="absolute inset-0 bg-cover bg-[position:68%_center] bg-no-repeat sm:bg-center rtl-flip" style={{ backgroundImage: "url('/hero-home.jpg')" }} />
+        <div aria-hidden="true" className="absolute inset-0">
+          <Image
+            src={ar ? "/hero-home-ar.webp" : "/hero-home-en.webp"}
+            alt=""
+            fill
+            priority
+            unoptimized
+            className="no-flip object-cover object-[68%_center] sm:object-center"
+            sizes="100vw"
+          />
+        </div>
         <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,rgba(20,2,8,0.28)_0%,rgba(20,2,8,0.08)_28%,rgba(20,2,8,0.18)_55%,rgba(20,2,8,0.72)_100%)] sm:bg-none" />
 
         <HeroHeader active="Home" />

@@ -19,7 +19,7 @@ export default function SiteFooter() {
       <div className="mx-auto flex max-w-[1400px] flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
         <div>
           <Image
-            src="/al-ikhtisas-logos.png"
+            src="/logo.webp"
             alt="Al Ikhtisas Al Ouroby"
             width={335}
             height={491}

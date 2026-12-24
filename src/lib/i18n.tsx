@@ -278,9 +278,17 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
-    document.documentElement.lang = lang;
-    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    const html = document.documentElement;
+    html.classList.add("lang-switching");
+    html.lang = lang;
+    html.dir = lang === "ar" ? "rtl" : "ltr";
     window.localStorage.setItem("lang", lang);
+    const id = window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => {
+        html.classList.remove("lang-switching");
+      });
+    });
+    return () => window.cancelAnimationFrame(id);
   }, [lang]);
 
   const value = useMemo<I18nContextValue>(() => {
