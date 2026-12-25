@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { ChevronDown, Globe, Menu, Phone, X } from "lucide-react";
+import { Globe, Menu, Phone, X } from "lucide-react";
 import { useLang } from "@/lib/i18n";
 
 const navItems = [
@@ -27,7 +27,7 @@ export default function HeroHeader({ active = "Home" }: { active?: string }) {
           aria-label={menuOpen ? "Close menu" : "Open menu"}
           aria-expanded={menuOpen}
           onClick={() => setMenuOpen((open) => !open)}
-          className="inline-flex h-11 w-11 items-center justify-center justify-self-start rounded-full border border-white/30 bg-white/[0.06] backdrop-blur-md transition-colors hover:bg-white/15 xl:hidden"
+          className="inline-flex h-11 w-11 items-center justify-center justify-self-start rounded-full border border-white/30 bg-white/[0.06] text-white backdrop-blur-md transition-colors hover:bg-white/15 xl:hidden"
         >
           {menuOpen ? <X className="h-5 w-5" strokeWidth={1.8} /> : <Menu className="h-5 w-5" strokeWidth={1.8} />}
         </button>
@@ -77,7 +77,6 @@ export default function HeroHeader({ active = "Home" }: { active?: string }) {
           >
             <Globe className="h-[18px] w-[18px]" strokeWidth={1.6} />
             <span className="tracking-wide">{lang === "en" ? "AR" : "EN"}</span>
-            <ChevronDown className="h-4 w-4 text-white/60" strokeWidth={1.6} />
           </button>
 
           <span className="hidden h-7 w-px bg-white/25 md:block" aria-hidden="true" />
@@ -97,8 +96,11 @@ export default function HeroHeader({ active = "Home" }: { active?: string }) {
 
       {/* Mobile menu */}
       {menuOpen && (
-        <div className="fixed inset-0 z-[60] bg-[#1a0208]/97 backdrop-blur-xl xl:hidden">
-          <div className="flex h-full flex-col px-6 py-6 sm:px-8">
+        <div className="fixed inset-0 z-[60] overflow-y-auto bg-[linear-gradient(180deg,#2a0712_0%,#4A0515_38%,#1a0208_100%)] xl:hidden">
+          <div className="pointer-events-none absolute -top-24 end-[-4rem] h-64 w-64 rounded-full bg-[#E11D48]/20 blur-[100px]" aria-hidden="true" />
+          <div className="pointer-events-none absolute bottom-16 start-[-3rem] h-52 w-52 rounded-full bg-[#F3E5AB]/10 blur-[90px]" aria-hidden="true" />
+
+          <div className="relative flex min-h-full flex-col px-6 pb-8 pt-6 sm:px-8">
             <div className="flex items-center justify-between">
               <Link href="/" onClick={() => setMenuOpen(false)} aria-label="Home">
                 <Image src="/logo.webp" alt="Al Ikhtisas Al Ouroby" width={335} height={491} className="no-flip h-[56px] w-auto brightness-0 invert" />
@@ -107,13 +109,17 @@ export default function HeroHeader({ active = "Home" }: { active?: string }) {
                 type="button"
                 aria-label="Close menu"
                 onClick={() => setMenuOpen(false)}
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/30 bg-white/[0.06] text-white"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/25 bg-white/[0.08] text-white backdrop-blur-md transition-colors hover:bg-white/[0.14]"
               >
                 <X className="h-5 w-5" strokeWidth={1.8} />
               </button>
             </div>
 
-            <nav className="mt-12 flex flex-1 flex-col justify-center gap-2">
+            <p className="mt-10 text-[11px] font-semibold uppercase tracking-[0.28em] text-[#F3E5AB]/70">
+              {lang === "en" ? "Navigation" : "القائمة"}
+            </p>
+
+            <nav className="mt-5 flex flex-col gap-2">
               {navItems.map((item) => {
                 const isActive = item.activeKey === active;
                 return (
@@ -124,29 +130,37 @@ export default function HeroHeader({ active = "Home" }: { active?: string }) {
                     aria-current={isActive ? "page" : undefined}
                     className={
                       isActive
-                        ? "rounded-2xl bg-[#B80F2E] px-5 py-4 text-start text-[28px] font-semibold tracking-[-0.02em] text-white"
-                        : "rounded-2xl px-5 py-4 text-start text-[28px] font-semibold tracking-[-0.02em] text-white/78 transition-colors hover:bg-white/5 hover:text-white"
+                        ? "group flex items-center justify-between rounded-2xl border border-white/15 bg-white/[0.12] px-5 py-4 text-[24px] font-semibold tracking-[-0.02em] text-white shadow-[0_10px_30px_rgba(0,0,0,0.18)] backdrop-blur-sm"
+                        : "group flex items-center justify-between rounded-2xl border border-transparent px-5 py-4 text-[24px] font-semibold tracking-[-0.02em] text-white/72 transition-all hover:border-white/10 hover:bg-white/[0.05] hover:text-white"
                     }
                   >
-                    {t(item.key)}
+                    <span>{t(item.key)}</span>
+                    <span className={isActive ? "h-2.5 w-2.5 rounded-full bg-[#F3E5AB] shadow-[0_0_0_4px_rgba(243,229,171,0.12)]" : "h-2 w-2 rounded-full bg-white/20 transition-colors group-hover:bg-white/40"} />
                   </Link>
                 );
               })}
             </nav>
 
-            <div className="mt-8 border-t border-white/10 pt-6">
-              <a href="tel:+97444515215" className="inline-flex items-center gap-3 text-[16px] font-medium text-white" dir="ltr">
-                <Phone className="h-5 w-5 text-white" strokeWidth={1.8} />
-                +974 4451 5215
-              </a>
-              <button
-                type="button"
-                onClick={toggleLang}
-                className="mt-5 flex items-center gap-2 text-sm font-medium text-white/75"
-              >
-                <Globe className="h-4 w-4" strokeWidth={1.6} />
-                {lang === "en" ? "العربية" : "English"}
-              </button>
+            <div className="mt-auto pt-10">
+              <div className="rounded-[1.5rem] border border-white/10 bg-white/[0.05] p-5 backdrop-blur-sm">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white/45">
+                  {lang === "en" ? "Get in touch" : "تواصل معنا"}
+                </p>
+                <a href="tel:+97444515215" className="mt-4 inline-flex items-center gap-3 text-[17px] font-medium text-white" dir="ltr">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#B80F2E]/80 text-[#F3E5AB]">
+                    <Phone className="h-[18px] w-[18px]" strokeWidth={1.8} />
+                  </span>
+                  <span className="whitespace-nowrap">+974 4451 5215</span>
+                </a>
+                <button
+                  type="button"
+                  onClick={toggleLang}
+                  className="mt-5 inline-flex items-center gap-2 rounded-full border border-white/12 px-4 py-2 text-sm font-medium text-white/80 transition-colors hover:bg-white/[0.06] hover:text-white"
+                >
+                  <Globe className="h-4 w-4" strokeWidth={1.6} />
+                  {lang === "en" ? "العربية" : "English"}
+                </button>
+              </div>
             </div>
           </div>
         </div>

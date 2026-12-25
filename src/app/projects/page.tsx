@@ -44,8 +44,23 @@ export default function ProjectsPage() {
 
       <main>
         <section className="relative overflow-hidden bg-white">
+          {/* Mobile image on top */}
+          <div className="w-full lg:hidden">
+            <Image
+              src="/zxcv.webp"
+              alt={ar ? "مشاريع الاختصاص الأوروبي" : "Al Ikhtisas Al Ouroby projects"}
+              width={2200}
+              height={1200}
+              priority
+              unoptimized
+              className="h-auto w-full object-cover object-top"
+              sizes="100vw"
+            />
+          </div>
+
+          {/* Desktop image (old layout) */}
           <div className="pointer-events-none absolute end-0 top-0 hidden w-[62%] lg:block">
-            <Image 
+            <Image
               src="/zxcv.webp"
               alt=""
               width={2200}
@@ -60,7 +75,7 @@ export default function ProjectsPage() {
             <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-white to-transparent" />
           </div>
 
-          <div className="relative mx-auto max-w-[1400px] px-5 pb-8 pt-12 sm:px-8 sm:pb-10 sm:pt-14 lg:px-12 lg:pb-10 lg:pt-20">
+          <div className="relative mx-auto max-w-[1400px] px-5 pb-8 pt-10 sm:px-8 sm:pb-10 sm:pt-12 lg:px-12 lg:pb-10 lg:pt-20">
             <div className="max-w-[640px]">
               <p className="text-[12px] font-semibold uppercase tracking-[0.28em] text-[#8B0A26]">
                 {t("projectsPage.eyebrow")}

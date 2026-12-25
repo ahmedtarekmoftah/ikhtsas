@@ -76,12 +76,21 @@ export default function Home() {
       <section id="home" className="relative flex min-h-svh w-full flex-col overflow-hidden bg-[#35040e] sm:aspect-[16/9] sm:min-h-0">
         <div aria-hidden="true" className="absolute inset-0">
           <Image
+            src="/hero-home-mobile.jpeg"
+            alt=""
+            fill
+            priority
+            unoptimized
+            className="no-flip object-cover object-center sm:hidden"
+            sizes="100vw"
+          />
+          <Image
             src={ar ? "/hero-home-ar.webp" : "/hero-home-en.webp"}
             alt=""
             fill
             priority
             unoptimized
-            className="no-flip object-cover object-[68%_center] sm:object-center"
+            className="no-flip hidden object-cover object-[68%_center] sm:block sm:object-center"
             sizes="100vw"
           />
         </div>

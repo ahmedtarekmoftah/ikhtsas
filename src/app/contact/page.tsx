@@ -76,7 +76,7 @@ export default function ContactPage() {
           <div className="absolute -left-20 top-10 h-72 w-72 rounded-full bg-[#ffcfbf]/10 blur-[120px]" />
         </div>
 
-        <div className="relative z-10">
+        <div className="relative z-50">
           <HeroHeader active="Contact Us" />
         </div>
 

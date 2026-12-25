@@ -26,15 +26,18 @@ export default function AboutPage() {
 
   return (
     <div className="min-h-svh bg-[#1F0209] text-white">
-      <section className="relative overflow-hidden bg-[linear-gradient(135deg,#4A0515_0%,#1F0209_100%)] text-white">
-        <div className="relative">
+      <section className="relative flex min-h-svh flex-col  bg-[linear-gradient(135deg,#4A0515_0%,#1F0209_100%)] text-white">
+        <div className="relative flex min-h-svh flex-1 flex-col">
           <div aria-hidden="true" className="absolute inset-0">
-            <Image src="/about-heros.webp" alt="" fill priority unoptimized className="object-cover object-top" sizes="100vw" />
+            <Image src="/about-mobile-hero.jpeg" alt="" fill priority unoptimized className="object-cover object-center sm:hidden" sizes="100vw" />
+            <Image src="/about-heros.webp" alt="" fill priority unoptimized className="hidden object-cover object-top sm:block" sizes="100vw" />
+            <div className="absolute inset-0 bg-black/25 sm:bg-black/0" />
+            <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-black/70 via-black/20 to-transparent sm:hidden" />
           </div>
-          <div className="relative z-10">
+          <div className="relative z-50 flex flex-1 flex-col">
             <HeroHeader active="About Us" />
 
-            <div className="px-5 pb-24 pt-6 sm:px-8 sm:pb-28 sm:pt-10 lg:px-12 lg:pb-36 lg:pt-14">
+            <div className="flex flex-1 flex-col justify-end px-5 pb-24 pt-6 sm:justify-center sm:px-8 sm:pb-28 sm:pt-10 lg:px-12 lg:pb-36 lg:pt-14">
               <div className="max-w-[680px]">
                 <p className="flex items-center gap-4 text-[11px] font-semibold uppercase tracking-[0.25em] text-white/80 sm:text-xs">
                   {t("aboutPage.eyebrow")}
@@ -54,13 +57,11 @@ export default function AboutPage() {
                 </p>
               </div>
             </div>
-
           </div>
           {/* Curved bottom */}
-          <div className="relative h-[56px] w-full overflow-hidden sm:h-[80px] lg:h-[100px]">
-            <svg viewBox="0 0 1440 100" preserveAspectRatio="none" className="absolute inset-0 h-full w-full" aria-hidden="true">
-              <path d="M0,100 L0,40 C180,80 360,100 720,70 C1080,40 1260,10 1440,35 L1440,100 Z" fill="#ffffff" />
-              <path d="M0,40 C180,80 360,100 720,70 C1080,40 1260,10 1440,35" fill="none" stroke="rgba(243,229,171,0.55)" strokeWidth="1.5" />
+          <div className="relative -mb-[2px] h-[60px] w-full overflow-hidden sm:h-[82px] lg:h-[102px]">
+            <svg viewBox="0 0 1440 100" preserveAspectRatio="none" className="absolute -bottom-px left-0 block h-[calc(100%+2px)] w-full" aria-hidden="true">
+              <path d="M0,102 L0,40 C180,80 360,100 720,70 C1080,40 1260,10 1440,35 L1440,102 Z" fill="#ffffff" />
             </svg>
           </div>
         </div>

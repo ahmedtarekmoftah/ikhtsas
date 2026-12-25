@@ -81,12 +81,26 @@ export default function DesignPage() {
           <div className="absolute inset-y-0 left-0 w-[58%] bg-[linear-gradient(90deg,rgba(26,2,8,0.78)_0%,rgba(42,5,13,0.55)_42%,rgba(42,5,13,0.0)_100%)]" />
         </div>
 
-        <div className="relative z-10">
+        <div className="relative z-50">
           <HeroHeader active="Design Your Own" />
         </div>
 
-        <div className="relative z-10 mx-auto grid w-full max-w-[1600px] flex-1 gap-4 px-5 pb-10 pt-10 sm:px-8 sm:pb-14 sm:pt-8 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:gap-4 lg:px-12 lg:pb-10 lg:pt-6">
-          <div className="max-w-[760px] pb-4 lg:pb-10">
+        <div className="relative z-10 mx-auto grid w-full max-w-[1600px] flex-1 gap-8 px-5 pb-10 pt-6 sm:px-8 sm:pb-14 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:gap-4 lg:px-12 lg:pb-10 lg:pt-6">
+          <div className="order-1 relative mx-auto flex w-full max-w-[760px] items-center justify-center lg:order-2 lg:max-w-none">
+            <div className="relative h-[36svh] w-full min-h-[360px] sm:h-[62svh] lg:h-[90svh]">
+              <Image
+                src="/asdf.png"
+                alt="Modern UPVC window showcase"
+                fill
+                priority
+                unoptimized
+                className="no-flip object-contain drop-shadow-[0_30px_55px_rgba(0,0,0,0.45)]"
+                sizes="(min-width: 1024px) 58vw, 100vw"
+              />
+            </div>
+          </div>
+
+          <div className="order-2 mx-auto w-full max-w-[760px] pb-4 lg:order-1 lg:mx-0 lg:pb-10">
             <p className="text-[11px] font-semibold uppercase tracking-[0.32em] text-white/80 sm:text-xs">
               {t("design.eyebrow")}
             </p>
@@ -134,24 +148,6 @@ export default function DesignPage() {
               {t("design.start")}
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1 rtl:rotate-180" strokeWidth={2.2} />
             </button>
-          </div>
-
-          <div className="relative mx-auto flex h-full w-full max-w-[760px] items-center justify-center lg:max-w-none">
-            <div className="relative flex h-full w-full items-center justify-center py-2 sm:py-6 lg:py-10">
-              <div className="relative mx-auto flex h-full w-full items-center justify-center">
-                <div className="relative h-[66svh] w-full min-h-[440px] lg:h-[90svh]">
-                  <Image
-                    src="/asdf.png"
-                    alt="Modern UPVC window showcase"
-                    fill
-                    priority
-                    unoptimized
-                    className="no-flip object-contain drop-shadow-[0_30px_55px_rgba(0,0,0,0.45)]"
-                    sizes="(min-width: 1024px) 58vw, 100vw"
-                  />
-                </div>
-              </div>
-            </div>
           </div>
         </div>
       </section>
