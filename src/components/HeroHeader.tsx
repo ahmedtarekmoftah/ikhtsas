@@ -9,7 +9,6 @@ import { useLang } from "@/lib/i18n";
 const navItems = [
   { key: "nav.home", href: "/", activeKey: "Home" },
   { key: "nav.about", href: "/about", activeKey: "About Us" },
-  { key: "nav.projects", href: "/projects", activeKey: "Our Projects" },
   { key: "nav.design", href: "/design", activeKey: "Design Your Own" },
   { key: "nav.contact", href: "/contact", activeKey: "Contact Us" },
 ];

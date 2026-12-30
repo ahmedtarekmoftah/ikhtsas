@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -25,6 +25,34 @@ export default function Home() {
   const { t, lang } = useLang();
   const [storyOpen, setStoryOpen] = useState(false);
   const ar = lang === "ar";
+  const sectionVideoRef = useRef<HTMLVideoElement | null>(null);
+
+  useEffect(() => {
+    const video = sectionVideoRef.current;
+    if (!video) return;
+
+    video.muted = true;
+    video.defaultMuted = true;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+        if (entry.isIntersecting) {
+          video.muted = true;
+          video.preload = "metadata";
+          const p = video.play();
+          if (p && typeof p.catch === "function") p.catch(() => {});
+        } else {
+          video.pause();
+        }
+      },
+      { threshold: 0.35 }
+    );
+
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, []);
 
   const solutions = [
     {
@@ -57,13 +85,6 @@ export default function Home() {
     { icon: Hammer, title: ar ? "متانة عالية" : "Built for Durability", text: ar ? "أنظمة UPVC مقاومة للعوامل الجوية ومصممة لأداء موثوق لسنوات." : "Weather-resistant UPVC systems made to perform reliably for years." },
     { icon: Clock3, title: ar ? "صيانة منخفضة" : "Low Maintenance", text: ar ? "سهلة التنظيف ومقاومة للتآكل ومصممة لراحة البال." : "Easy to clean, corrosion-resistant, and designed for hassle-free ownership." },
     { icon: Layers, title: ar ? "مقاس مخصص" : "Custom Fit", text: ar ? "يتم قياس وتصنيع كل مشروع ليتناسب بدقة مع مساحتك ورؤيتك." : "Every project is measured and crafted to match your exact opening and vision." },
-  ];
-
-  const projects = [
-    { src: "/images/project-1.jpg", alt: ar ? "فيلا حديثة بنوافذ UPVC كبيرة" : "Modern villa with large UPVC windows" },
-    { src: "/images/project-2.jpg", alt: ar ? "منزل فاخر بأبواب ونوافذ UPVC" : "Luxury home exterior with UPVC doors and windows" },
-    { src: "/images/project-3.jpg", alt: ar ? "مشروع سكني بتركيب نوافذ UPVC" : "Residential project with UPVC window installation" },
-    { src: "/images/project-4.jpg", alt: ar ? "تفاصيل وتشطيب نافذة UPVC" : "UPVC window detail and finish" },
   ];
 
   const checks = ar
@@ -116,7 +137,7 @@ export default function Home() {
             <p className="mt-5 max-w-[440px] text-[15px] leading-[1.8] text-white/80 sm:text-[16px]">{t("hero.subtitle")}</p>
 
             <div className="mt-7 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5">
-              <Link href="/projects" className="group inline-flex items-center justify-center gap-2.5 rounded-full border border-[#ff5c7a]/50 bg-[#C20E32] px-6 py-3.5 text-[13px] font-semibold text-white shadow-[0_0_0_1px_rgba(255,92,122,0.18),0_12px_36px_rgba(194,14,50,0.45)] transition-all duration-300 hover:scale-[1.03] hover:bg-[#E11D48] hover:shadow-[0_0_0_1px_rgba(255,92,122,0.35),0_16px_48px_rgba(225,29,72,0.6)] active:scale-[0.99] sm:px-7">
+              <Link href="/design" className="group inline-flex items-center justify-center gap-2.5 rounded-full border border-[#ff5c7a]/50 bg-[#C20E32] px-6 py-3.5 text-[13px] font-semibold text-white shadow-[0_0_0_1px_rgba(255,92,122,0.18),0_12px_36px_rgba(194,14,50,0.45)] transition-all duration-300 hover:scale-[1.03] hover:bg-[#E11D48] hover:shadow-[0_0_0_1px_rgba(255,92,122,0.35),0_16px_48px_rgba(225,29,72,0.6)] active:scale-[0.99] sm:px-7">
                 {t("hero.explore")}
                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 rtl:rotate-180" strokeWidth={2.2} />
               </Link>
@@ -256,46 +277,45 @@ export default function Home() {
         </div>
       </section>
 
-      {/* PROJECTS */}
-      <section className="bg-[#F4EFEA] px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24">
+      {/* BRAND VIDEO */}
+      <section className="bg-[#140106] px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24">
         <div className="mx-auto max-w-[1400px]">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-            <div>
-              <p className="flex items-center gap-4 text-[11px] font-semibold uppercase tracking-[0.25em] text-[#8B0A26] sm:text-xs">
-                <span className="h-px w-8 bg-[#8B0A26]/50" />
-                {t("projects.eyebrow")}
+            <div className="max-w-[760px]">
+              <p className="flex items-center gap-4 text-[11px] font-semibold uppercase tracking-[0.25em] text-[#F3E5AB]/90 sm:text-xs">
+                <span className="h-px w-8 bg-[#F3E5AB]/60" />
+                {ar ? "قصتنا" : "Our Story"}
               </p>
-              <h2 className="mt-5 text-[clamp(2rem,4.5vw,3.8rem)] font-extrabold leading-[1.02] tracking-[-0.04em] text-[#1A1A1A]">
-                {ar ? "مساحات تحولت" : "Spaces transformed"}
-                <span className="block text-[#8B0A26]">{ar ? "بدقة عالية." : "with precision."}</span>
+              <h2 className="mt-5 text-[clamp(2rem,4.5vw,3.8rem)] font-extrabold leading-[1.02] tracking-[-0.04em] text-white">
+                {ar ? "ما وراء الأبواب" : "Beyond doors"}
+                <span className="block text-[#F3E5AB]">{ar ? "والنوافذ." : "& windows."}</span>
               </h2>
             </div>
-            <Link href="/projects" className="group inline-flex items-center gap-2 text-[14px] font-semibold text-[#8B0A26] transition-colors hover:text-[#A30D2D]">
-              {t("projects.viewAll")}
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1 rtl:rotate-180" strokeWidth={2} />
-            </Link>
+            <p className="max-w-[420px] text-[15px] leading-[1.85] text-white/72">
+              {ar ? "شاهد لمحة عن جودة الاختصاص الأوروبي وحرفيتنا في كل تفصيلة." : "Watch a glimpse of Al Ikhtisas Al Ouroby quality and craftsmanship in every detail."}
+            </p>
           </div>
 
-          <div className="mt-12 grid gap-4 md:grid-cols-12 md:grid-rows-2">
-            <div className="group relative min-h-[300px] overflow-hidden rounded-2xl md:col-span-7 md:row-span-2 md:min-h-[620px]">
-              <Image src={projects[0].src} alt={projects[0].alt} fill className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" sizes="(min-width: 768px) 58vw, 100vw" />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#1A0208]/55 via-transparent to-transparent" />
-              <div className="absolute inset-x-6 bottom-6">
-                <p className="text-[12px] font-semibold uppercase tracking-[0.22em] text-[#F3E5AB]/90">{ar ? "فيلا سكنية" : "Residential Villa"}</p>
-                <p className="mt-2 text-[24px] font-bold tracking-[-0.02em] text-white">{ar ? "راحة عصرية بإطار جميل." : "Modern comfort, beautifully framed."}</p>
-              </div>
-            </div>
-            <div className="group relative min-h-[260px] overflow-hidden rounded-2xl md:col-span-5">
-              <Image src={projects[1].src} alt={projects[1].alt} fill className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" sizes="(min-width: 768px) 40vw, 100vw" />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#1A0208]/45 via-transparent to-transparent" />
-            </div>
-            <div className="grid gap-4 sm:grid-cols-2 md:col-span-5">
-              <div className="group relative min-h-[220px] overflow-hidden rounded-2xl">
-                <Image src={projects[2].src} alt={projects[2].alt} fill className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" sizes="(min-width: 768px) 20vw, 100vw" />
-              </div>
-              <div className="group relative min-h-[220px] overflow-hidden rounded-2xl">
-                <Image src={projects[3].src} alt={projects[3].alt} fill className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" sizes="(min-width: 768px) 20vw, 100vw" />
-              </div>
+          <div className="mt-10 overflow-hidden rounded-[2rem] border border-white/10 bg-black shadow-[0_20px_60px_rgba(0,0,0,0.35)]">
+            <div className="aspect-video">
+              <video
+                ref={sectionVideoRef}
+                className="h-full w-full"
+                src="/videos/brand-story.webm"
+                muted
+                autoPlay={false}
+                loop
+                playsInline
+                preload="none"
+                poster="/images/project-2.jpg"
+                onVolumeChange={(e) => {
+                  const v = e.currentTarget;
+                  if (!v.muted || v.volume !== 0) {
+                    v.muted = true;
+                    v.volume = 0;
+                  }
+                }}
+              />
             </div>
           </div>
         </div>
@@ -328,20 +348,21 @@ export default function Home() {
       </section>
 
       {storyOpen && (
-        <div className="fixed inset-0 z-[80] flex items-center justify-center bg-black/75 p-5" role="dialog" aria-modal="true" aria-label={t("hero.watch")}>
-          <div className="relative w-full max-w-4xl overflow-hidden rounded-2xl bg-[#120106] shadow-2xl">
-            <button type="button" onClick={() => setStoryOpen(false)} className="absolute right-3 top-3 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full bg-black/50 text-white hover:bg-black/70" aria-label="Close">
+        <div className="fixed inset-0 z-[80] flex items-center justify-center bg-black/80 p-4 sm:p-6" role="dialog" aria-modal="true" aria-label={t("hero.watch")}>
+          <div className="relative w-full max-w-5xl overflow-hidden rounded-2xl bg-black shadow-2xl">
+            <button type="button" onClick={() => setStoryOpen(false)} className="absolute right-3 top-3 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full bg-black/55 text-white backdrop-blur-sm transition hover:bg-black/75" aria-label="Close">
               <X className="h-5 w-5" />
             </button>
-            <div className="relative aspect-video">
-              <Image src="/images/project-2.jpg" alt="Al Ikhtisas Al Ouroby" fill className="object-cover opacity-70" />
-              <div className="absolute inset-0 flex items-center justify-center p-8 text-center">
-                <div>
-                  <p className="text-[12px] font-semibold uppercase tracking-[0.24em] text-[#F3E5AB]/90">Al Ikhtisas Al Ouroby</p>
-                  <p className="mt-4 text-2xl font-bold text-white sm:text-3xl">{ar ? "قصتنا قريباً" : "Our story video coming soon"}</p>
-                  <p className="mt-3 text-white/70">{ar ? "تواصل معنا لمعرفة المزيد عن حلول UPVC لدينا." : "Contact us to learn more about our UPVC solutions."}</p>
-                </div>
-              </div>
+            <div className="aspect-video">
+              <video
+                className="h-full w-full"
+                src="/videos/brand-story.webm"
+                autoPlay
+                muted
+                controls
+                playsInline
+                preload="metadata"
+              />
             </div>
           </div>
         </div>

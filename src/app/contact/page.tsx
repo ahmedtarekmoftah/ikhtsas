@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import Image from "next/image";
 import { useState } from "react";
@@ -9,32 +9,74 @@ import SiteFooter from "@/components/SiteFooter";
 import CtaSection from "@/components/CtaSection";
 import { useLang } from "@/lib/i18n";
 
+type FormFields = { name: string; phone: string; email: string; message: string };
+type FormErrors = Partial<Record<keyof FormFields, string>>;
+
 export default function ContactPage() {
   const [sent, setSent] = useState(false);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
+  const [fieldErrors, setFieldErrors] = useState<FormErrors>({});
   const { t, lang } = useLang();
+  const ar = lang === "ar";
 
   const contactItems = [
     { icon: Phone, key: "contact.phone", value: "+974 4451 5215", href: "tel:+97444515215" },
     { icon: Mail, key: "contact.email", value: "info@euro-upvc.qa", href: "mailto:info@euro-upvc.qa" },
-    { icon: MapPin, key: "contact.location", value: lang === "ar" ? "الدوحة، قطر" : "Doha, Qatar", href: undefined },
+    { icon: MapPin, key: "contact.location", value: ar ? "الدوحة، قطر" : "Doha, Qatar", href: undefined },
   ];
+
+  function validate(payload: FormFields): FormErrors {
+    const next: FormErrors = {};
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email);
+    const phoneOk = /^[+\d\s().-]{7,20}$/.test(payload.phone);
+
+    if (!payload.name.trim()) next.name = ar ? "يرجى إدخال الاسم الكامل." : "Please enter your full name.";
+    else if (payload.name.trim().length < 2) next.name = ar ? "الاسم قصير جدًا." : "Name is too short.";
+
+    if (!payload.phone.trim()) next.phone = ar ? "يرجى إدخال رقم الهاتف." : "Please enter your phone number.";
+    else if (!phoneOk) next.phone = ar ? "يرجى إدخال رقم هاتف صحيح." : "Please enter a valid phone number.";
+
+    if (!payload.email.trim()) next.email = ar ? "يرجى إدخال البريد الإلكتروني." : "Please enter your email address.";
+    else if (!emailOk) next.email = ar ? "يرجى إدخال بريد إلكتروني صحيح." : "Please enter a valid email address.";
+
+    if (!payload.message.trim()) next.message = ar ? "يرجى كتابة رسالتك." : "Please write your message.";
+    else if (payload.message.trim().length < 10) next.message = ar ? "الرسالة قصيرة جدًا. يرجى إضافة تفاصيل أكثر." : "Your message is too short. Please add a bit more detail.";
+
+    return next;
+  }
+
+  function clearFieldError(name: keyof FormFields) {
+    setFieldErrors((prev) => {
+      if (!prev[name]) return prev;
+      const next = { ...prev };
+      delete next[name];
+      return next;
+    });
+  }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError("");
-    setSending(true);
 
     const form = event.currentTarget;
     const formData = new FormData(form);
     const payload = {
-      name: String(formData.get("name") || ""),
-      phone: String(formData.get("phone") || ""),
-      email: String(formData.get("email") || ""),
-      message: String(formData.get("message") || ""),
+      name: String(formData.get("name") || "").trim(),
+      phone: String(formData.get("phone") || "").trim(),
+      email: String(formData.get("email") || "").trim(),
+      message: String(formData.get("message") || "").trim(),
+      company: String(formData.get("company") || "").trim(), // honeypot
     };
 
+    const nextErrors = validate(payload);
+    setFieldErrors(nextErrors);
+    if (Object.keys(nextErrors).length > 0) {
+      setError(ar ? "يرجى تصحيح الحقول المحددة ثم المحاولة مرة أخرى." : "Please fix the highlighted fields and try again.");
+      return;
+    }
+
+    setSending(true);
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
@@ -42,15 +84,17 @@ export default function ContactPage() {
         body: JSON.stringify(payload),
       });
 
+      const data = await res.json().catch(() => ({}));
       if (!res.ok) {
-        const data = await res.json().catch(() => ({}));
-        throw new Error(data.error || "Failed to send");
+        throw new Error((data as { error?: string }).error || (ar ? "تعذر إرسال الرسالة." : "Failed to send message."));
       }
 
       form.reset();
+      setFieldErrors({});
       setSent(true);
-    } catch {
-      setError(lang === "ar" ? "تعذر إرسال الرسالة. حاول مرة أخرى." : "Could not send the message. Please try again.");
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : "";
+      setError(msg || (ar ? "تعذر إرسال الرسالة الآن. يرجى المحاولة لاحقًا." : "Could not send your message right now. Please try again later."));
     } finally {
       setSending(false);
     }
@@ -141,36 +185,44 @@ export default function ContactPage() {
                   </p>
                   <button
                     type="button"
-                    onClick={() => setSent(false)}
+                    onClick={() => { setSent(false); setError(""); setFieldErrors({}); }}
                     className="mt-7 rounded-full border border-[#8B0A26]/30 px-5 py-2.5 text-[13px] font-semibold text-[#8B0A26] transition hover:bg-[#8B0A26] hover:text-white"
                   >
                     {t("contact.sendAnother")}
                   </button>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-4">
-                  <Field label={t("contact.name")} name="name" type="text" placeholder={t("contact.name")} />
-                  <Field label={t("contact.phoneNumber")} name="phone" type="tel" placeholder={t("contact.phoneNumber")} />
-                  <Field label={t("contact.emailAddress")} name="email" type="email" placeholder={t("contact.emailAddress")} />
+                <form onSubmit={handleSubmit} noValidate className="space-y-4">
+                  {/* Honeypot field for spam bots */}
+                  <input type="text" name="company" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute left-[-9999px] top-auto h-0 w-0 opacity-0" />
+                  <Field label={t("contact.name")} name="name" type="text" placeholder={t("contact.name")} error={fieldErrors.name} onChange={() => clearFieldError("name")} />
+                  <Field label={t("contact.phoneNumber")} name="phone" type="tel" placeholder={t("contact.phoneNumber")} error={fieldErrors.phone} onChange={() => clearFieldError("phone")} />
+                  <Field label={t("contact.emailAddress")} name="email" type="email" placeholder={t("contact.emailAddress")} error={fieldErrors.email} onChange={() => clearFieldError("email")} />
                   <label className="block">
                     <span className="sr-only">{t("contact.message")}</span>
                     <textarea
                       name="message"
-                      required
                       rows={5}
                       placeholder={t("contact.message")}
-                      className="w-full resize-y rounded-[1rem] border border-[#e3dcda] bg-[#efebea] px-5 py-4 text-[15px] text-[#2a2728] outline-none transition placeholder:text-[#7a7576] focus:border-[#8B0A26]/40 focus:bg-white"
+                      onChange={() => clearFieldError("message")}
+                      className={`w-full resize-y rounded-[1rem] border bg-[#efebea] px-5 py-4 text-[15px] text-[#2a2728] outline-none transition placeholder:text-[#7a7576] focus:bg-white ${fieldErrors.message ? "border-[#d94a5a] focus:border-[#d94a5a]" : "border-[#e3dcda] focus:border-[#8B0A26]/40"}`}
                     />
+                    {fieldErrors.message ? <p className="mt-2 text-[13px] font-medium text-[#c73b4d]">{fieldErrors.message}</p> : null}
                   </label>
 
-                  {error ? <p className="text-[14px] text-red-600">{error}</p> : null}
+                  {error ? (
+                    <div className="rounded-[1rem] border border-[#f0cfd3] bg-[#fff5f6] px-4 py-3 text-[14px] leading-[1.7] text-[#b03042]">
+                      {error}
+                    </div>
+                  ) : null}
+
                   <div className="pt-2">
                     <button
                       type="submit"
                       disabled={sending}
                       className="group inline-flex items-center gap-3 rounded-full border border-[#ff6a7f]/35 bg-[linear-gradient(180deg,#d81b3f_0%,#a40f2a_100%)] px-7 py-3.5 text-[15px] font-semibold text-white shadow-[0_14px_34px_rgba(184,15,46,0.38)] transition-all hover:-translate-y-0.5 hover:shadow-[0_18px_42px_rgba(184,15,46,0.5)] disabled:cursor-not-allowed disabled:opacity-70"
                     >
-                      {sending ? (lang === "ar" ? "جارٍ الإرسال..." : "Sending...") : t("contact.send")}
+                      {sending ? (ar ? "جارٍ الإرسال..." : "Sending...") : t("contact.send")}
                       <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1 rtl:rotate-180" strokeWidth={2.1} />
                     </button>
                   </div>
@@ -192,11 +244,15 @@ function Field({
   name,
   type,
   placeholder,
+  error,
+  onChange,
 }: {
   label: string;
   name: string;
   type: string;
   placeholder: string;
+  error?: string;
+  onChange: () => void;
 }) {
   return (
     <label className="block">
@@ -204,10 +260,11 @@ function Field({
       <input
         type={type}
         name={name}
-        required
         placeholder={placeholder}
-        className="w-full rounded-full border border-[#e3dcda] bg-[#efebea] px-5 py-4 text-[15px] text-[#2a2728] outline-none transition placeholder:text-[#7a7576] focus:border-[#8B0A26]/40 focus:bg-white"
+        onChange={onChange}
+        className={`w-full rounded-full border bg-[#efebea] px-5 py-4 text-[15px] text-[#2a2728] outline-none transition placeholder:text-[#7a7576] focus:bg-white ${error ? "border-[#d94a5a] focus:border-[#d94a5a]" : "border-[#e3dcda] focus:border-[#8B0A26]/40"}`}
       />
+      {error ? <p className="mt-2 text-[13px] font-medium text-[#c73b4d]">{error}</p> : null}
     </label>
   );
 }

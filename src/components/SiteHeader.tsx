@@ -8,7 +8,6 @@ import { useState } from "react";
 const nav = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About Us" },
-  { href: "/projects", label: "Our Projects" },
   { href: "/design", label: "Design Your Own" },
   { href: "/contact", label: "Contact Us" },
 ];
