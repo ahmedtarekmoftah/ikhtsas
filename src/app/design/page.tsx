@@ -242,7 +242,7 @@ export default function DesignPage() {
           <div className="order-1 relative mx-auto flex w-full max-w-[760px] items-center justify-center lg:order-2 lg:max-w-none">
             <div className="relative h-[40svh] w-full min-h-[360px] sm:h-[62svh] lg:h-[90svh]">
               <Image
-                src="/asdf.png"
+                src="/design-hero.webp"
                 alt="Modern UPVC window showcase"
                 fill
                 priority
