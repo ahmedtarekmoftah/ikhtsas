@@ -124,12 +124,46 @@ export default function DesignPage() {
     });
   }, []);
 
+  useEffect(() => {
+    const urls: string[] = [];
+    (Object.keys(typesByCategory) as CategoryId[]).forEach((cat) => {
+      typesByCategory[cat].forEach((t) => {
+        colorsByCategory[cat].forEach((c) => {
+          const sizes = cat === "upvc" ? upvcSizes : (aluminumSizes[t.value] ?? []);
+          sizes.forEach((sz) => {
+            const colorSlug = colorSlugMap[c.name] ?? c.name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+            const src =
+              cat === "aluminum"
+                ? `/design/doors/aluminum/${t.value === "single" ? "Single" : "Double"}/aluminum-${t.value}-${colorSlug}-${sz.value}.webp`
+                : `/design/doors/upvc/${t.value === "folding" ? "Folding" : t.value === "sliding" ? "Sliding" : "Swing"}/upvc-${t.value}-${colorSlug}-${sz.value}.webp`;
+            urls.push(src);
+          });
+        });
+      });
+    });
+
+    const preload = () => {
+      urls.forEach((src) => {
+        if (loadedSrcs.current.has(src)) return;
+        const img = new window.Image();
+        img.decoding = "async";
+        img.onload = () => {
+          loadedSrcs.current.add(src);
+        };
+        img.src = src;
+      });
+    };
+
+    const w = window as Window & { requestIdleCallback?: (cb: () => void) => number };
+    if (typeof w.requestIdleCallback === "function") w.requestIdleCallback(preload);
+    else setTimeout(preload, 1200);
+  }, []);
+
   const loadedSrcs = useRef<Set<string>>(new Set());
   const initialMarked = useRef(false);
   if (!initialMarked.current) { loadedSrcs.current.add(previewSrc); initialMarked.current = true; }
   const [shownSrc, setShownSrc] = useState(previewSrc);
-  const [incomingSrc, setIncomingSrc] = useState<string | null>(null);
-  const [incomingReady, setIncomingReady] = useState(false);
+  const [shownSizeKey, setShownSizeKey] = useState(selectedSize.value);
   const shownSrcRef = useRef(previewSrc);
   const prevSelectionRef = useRef({ category, type: selectedType.value, size: selectedSize.value, color: selectedColor.name });
 
@@ -139,36 +173,17 @@ export default function DesignPage() {
     if (previewSrc === shownSrcRef.current) return;
     let cancelled = false;
 
-    const prev = prevSelectionRef.current;
-    const colorOnly =
-      prev.category === category &&
-      prev.type === selectedType.value &&
-      prev.size === selectedSize.value &&
-      prev.color !== selectedColor.name;
     prevSelectionRef.current = { category, type: selectedType.value, size: selectedSize.value, color: selectedColor.name };
 
-    const swapInstant = () => {
+    const swapNow = () => {
       if (cancelled) return;
       loadedSrcs.current.add(previewSrc);
-      setIncomingSrc(null);
-      setIncomingReady(false);
+
       setShownSrc(previewSrc);
       shownSrcRef.current = previewSrc;
     };
 
-    const swapSmooth = () => {
-      if (cancelled) return;
-      loadedSrcs.current.add(previewSrc);
-      setIncomingSrc(previewSrc);
-      setIncomingReady(false);
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          if (!cancelled) setIncomingReady(true);
-        });
-      });
-    };
-
-    const apply = colorOnly ? swapSmooth : swapInstant;
+    const apply = swapNow;
 
     if (loadedSrcs.current.has(previewSrc)) {
       apply();
@@ -182,14 +197,6 @@ export default function DesignPage() {
     img.src = previewSrc;
     return () => { cancelled = true; };
   }, [previewSrc, category, selectedType.value, selectedSize.value, selectedColor.name]);
-
-  const handleIncomingDone = () => {
-    if (incomingSrc) {
-      setShownSrc(incomingSrc);
-      setIncomingSrc(null);
-      setIncomingReady(false);
-    }
-  };
 
 
   const stepLabels = [
@@ -423,18 +430,8 @@ export default function DesignPage() {
                   alt={`${ar ? selectedType.labelAr : selectedType.labelEn} - ${ar ? selectedColor.nameAr : selectedColor.name} - ${ar ? selectedSize.labelAr : selectedSize.labelEn}`}
                   decoding="async"
                   className="object-contain object-bottom"
-                  style={DOOR_IMAGE_STYLE[selectedSize.value] ?? { position: "absolute", height: "86%", width: "100%", left: 0, right: 0, bottom: 0, top: "auto" }}
+                  style={DOOR_IMAGE_STYLE[shownSizeKey] ?? { position: "absolute", height: "86%", width: "100%", left: 0, right: 0, bottom: 0, top: "auto" }}
                 />
-                {incomingSrc ? (
-                  <img
-                    src={incomingSrc}
-                    alt={`${ar ? selectedType.labelAr : selectedType.labelEn} - ${ar ? selectedColor.nameAr : selectedColor.name} - ${ar ? selectedSize.labelAr : selectedSize.labelEn}`}
-                    decoding="async"
-                    className={`object-contain object-bottom transition-opacity duration-500 ease-out ${incomingReady ? "opacity-100" : "opacity-0"}`}
-                    style={DOOR_IMAGE_STYLE[selectedSize.value] ?? { position: "absolute", height: "86%", width: "100%", left: 0, right: 0, bottom: 0, top: "auto" }}
-                    onTransitionEnd={handleIncomingDone}
-                  />
-                ) : null}
               </div>
             </div>
           </div>

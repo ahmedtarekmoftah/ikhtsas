@@ -94,7 +94,7 @@ export default function Home() {
   return (
     <div className="min-h-svh bg-[#1A0208] text-white">
       {/* HERO */}
-      <section id="home" className="relative flex min-h-svh w-full flex-col overflow-hidden bg-[#35040e] sm:aspect-[16/9] sm:min-h-0">
+      <section id="home" className="relative flex min-h-svh w-full flex-col overflow-hidden bg-[#35040e]">
         <div aria-hidden="true" className="absolute inset-0">
           <Image
             src="/hero-home-mobile.jpeg"
