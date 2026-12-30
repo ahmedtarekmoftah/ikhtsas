@@ -60,7 +60,7 @@ export default function Home() {
       description: ar
         ? "أنظمة نوافذ منزلقة ومفصلية وثابتة مصممة لأقصى قدر من الضوء والعزل وسهولة الاستخدام اليومي."
         : "Sliding, casement, and fixed window systems designed for maximum light, insulation, and smooth everyday use.",
-      image: "/images/photo-2.jpg",
+      image: "/images/project-3.jpg",
     },
     {
       title: ar ? "أبواب UPVC" : "UPVC Doors",

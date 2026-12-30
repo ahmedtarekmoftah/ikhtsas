@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import { ArrowRight, Layers, Palette, Ruler, SquareStack } from "lucide-react";
@@ -400,10 +401,10 @@ export default function DesignPage() {
                 </div>
 
                 <div className="mt-8 border-t border-[#eee6e8] pt-6">
-                  <button type="button" className="inline-flex items-center gap-2 rounded-full bg-[#8B0A26] px-7 py-3.5 text-[14px] font-semibold text-white transition hover:bg-[#A30D2D]">
+                  <Link href="/contact" className="inline-flex items-center gap-2 rounded-full bg-[#8B0A26] px-7 py-3.5 text-[14px] font-semibold text-white transition hover:bg-[#A30D2D]">
                     {t("design.request")}
                     <ArrowRight className="h-4 w-4 rtl:rotate-180" strokeWidth={2} />
-                  </button>
+                  </Link>
                 </div>
               </div>
 
@@ -421,7 +422,7 @@ export default function DesignPage() {
                   src={shownSrc}
                   alt={`${ar ? selectedType.labelAr : selectedType.labelEn} - ${ar ? selectedColor.nameAr : selectedColor.name} - ${ar ? selectedSize.labelAr : selectedSize.labelEn}`}
                   decoding="async"
-                  className="object-contain object-top"
+                  className="object-contain object-bottom"
                   style={DOOR_IMAGE_STYLE[selectedSize.value] ?? { position: "absolute", height: "86%", width: "100%", left: 0, right: 0, bottom: 0, top: "auto" }}
                 />
                 {incomingSrc ? (
