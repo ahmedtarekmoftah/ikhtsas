@@ -35,7 +35,7 @@ export default function HeroHeader({ active = "Home" }: { active?: string }) {
         <div className="flex min-w-0 items-center justify-center lg:justify-start">
           <Link href="/" className="flex shrink-0 items-center" aria-label="Al Ikhtisas Al Ouroby - Home">
             <Image
-              src="/logo.webp"
+              src={lang === "ar" ? "/logo-ar.png" : "/logo.webp"}
               alt="Al Ikhtisas Al Ouroby"
               width={335}
               height={491}
@@ -102,7 +102,7 @@ export default function HeroHeader({ active = "Home" }: { active?: string }) {
           <div className="relative flex min-h-full flex-col px-6 pb-8 pt-6 sm:px-8">
             <div className="flex items-center justify-between">
               <Link href="/" onClick={() => setMenuOpen(false)} aria-label="Home">
-                <Image src="/logo.webp" alt="Al Ikhtisas Al Ouroby" width={335} height={491} className="no-flip h-[56px] w-auto brightness-0 invert" />
+                <Image src={lang === "ar" ? "/logo-ar.png" : "/logo.webp"} alt="Al Ikhtisas Al Ouroby" width={335} height={491} className="no-flip h-[56px] w-auto brightness-0 invert" />
               </Link>
               <button
                 type="button"

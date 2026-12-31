@@ -12,13 +12,13 @@ const links = [
 ];
 
 export default function SiteFooter() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   return (
     <footer className="border-t border-white/10 bg-[#140106] px-5 py-10 sm:px-8 lg:px-12">
       <div className="mx-auto flex max-w-[1400px] flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
         <div>
           <Image
-            src="/logo.webp"
+            src={lang === "ar" ? "/logo-ar.png" : "/logo.webp"}
             alt="Al Ikhtisas Al Ouroby"
             width={335}
             height={491}

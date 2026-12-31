@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useLang } from "@/lib/i18n";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 
@@ -15,6 +16,7 @@ const nav = [
 export default function SiteHeader({ dark = false }: { dark?: boolean }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const { lang } = useLang();
 
   return (
     <header
@@ -32,7 +34,7 @@ export default function SiteHeader({ dark = false }: { dark?: boolean }) {
           onClick={() => setOpen(false)}
         >
           <Image
-            src="/logo.webp"
+            src={lang === "ar" ? "/logo-ar.png" : "/logo.webp"}
             alt="Al Ikhtisas Al Ouroby for Engineering & Building"
             width={335}
             height={491}
