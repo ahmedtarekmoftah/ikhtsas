@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useEffect, useMemo, useState } from "react";
+import { createContext, useContext, useEffect, useLayoutEffect, useMemo, useState } from "react";
 
 export type Lang = "en" | "ar";
 type Dict = Record<string, string>;
@@ -271,25 +271,38 @@ const I18nContext = createContext<I18nContextValue | null>(null);
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const [lang, setLang] = useState<Lang>("en");
+  const [resolved, setResolved] = useState(false);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const saved = window.localStorage.getItem("lang");
     if (saved === "ar" || saved === "en") setLang(saved);
+    setResolved(true);
   }, []);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
+    if (!resolved) return;
     const html = document.documentElement;
-    html.classList.add("lang-switching");
     html.lang = lang;
     html.dir = lang === "ar" ? "rtl" : "ltr";
+    html.style.visibility = "";
+  }, [lang, resolved]);
+
+  useEffect(() => {
+    if (!resolved) return;
     window.localStorage.setItem("lang", lang);
+  }, [lang, resolved]);
+
+  useEffect(() => {
+    if (!resolved) return;
+    const html = document.documentElement;
+    html.classList.add("lang-switching");
     const id = window.requestAnimationFrame(() => {
       window.requestAnimationFrame(() => {
         html.classList.remove("lang-switching");
       });
     });
     return () => window.cancelAnimationFrame(id);
-  }, [lang]);
+  }, [lang, resolved]);
 
   const value = useMemo<I18nContextValue>(() => {
     const dict = dictionaries[lang];

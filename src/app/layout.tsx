@@ -66,7 +66,12 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${plusJakarta.variable} ${tajawal.variable} h-full antialiased`} suppressHydrationWarning>
-      <body className="min-h-full flex flex-col">
+      <body className="min-h-full flex flex-col" suppressHydrationWarning>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var l=localStorage.getItem('lang');if(l==='ar'){document.documentElement.lang='ar';document.documentElement.dir='rtl';document.documentElement.dataset.lang='ar';document.documentElement.style.visibility='hidden';setTimeout(function(){document.documentElement.style.visibility='';},1500);}else{document.documentElement.lang='en';document.documentElement.dir='ltr';document.documentElement.dataset.lang='en';document.documentElement.style.visibility='';}}catch(e){document.documentElement.style.visibility='';}})();`,
+          }}
+        />
         <Providers><PageTransition>{children}</PageTransition></Providers>
       </body>
     </html>
