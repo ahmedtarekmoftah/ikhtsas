@@ -16,10 +16,51 @@ const tajawal = Tajawal({
   weight: ["400", "500", "700", "800"],
 });
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://euro-upvc.qa";
+
 export const metadata: Metadata = {
-  title: "Al Ikhtisas Al Ouroby | UPVC Windows & Doors in Qatar",
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: "Al Ikhtisas Al Ouroby | UPVC Windows & Doors in Qatar",
+    template: "%s | Al Ikhtisas Al Ouroby",
+  },
   description:
     "High-quality UPVC windows and doors in Qatar, combining elegance, insulation, and durability for modern homes.",
+  keywords: [
+    "UPVC windows Qatar",
+    "UPVC doors Qatar",
+    "Al Ikhtisas Al Ouroby",
+    "windows and doors Doha",
+    "UPVC installation Qatar",
+  ],
+  openGraph: {
+    type: "website",
+    locale: "en_QA",
+    url: "/",
+    siteName: "Al Ikhtisas Al Ouroby",
+    title: "Al Ikhtisas Al Ouroby | UPVC Windows & Doors in Qatar",
+    description:
+      "High-quality UPVC windows and doors in Qatar, combining elegance, insulation, and durability for modern homes.",
+    images: [
+      {
+        url: "/hero-home-en.webp",
+        width: 1200,
+        height: 630,
+        alt: "Al Ikhtisas Al Ouroby UPVC windows and doors",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Al Ikhtisas Al Ouroby | UPVC Windows & Doors in Qatar",
+    description:
+      "High-quality UPVC windows and doors in Qatar, combining elegance, insulation, and durability for modern homes.",
+    images: ["/hero-home-en.webp"],
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

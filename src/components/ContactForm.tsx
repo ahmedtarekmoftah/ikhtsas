@@ -86,7 +86,7 @@ export default function ContactForm() {
 
       <button
         type="submit"
-        className="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand px-7 py-3.5 text-[15px] font-medium text-white shadow-[0_10px_24px_rgba(122,31,75,0.18)] transition hover:-translate-y-0.5 hover:bg-brand-dark sm:w-auto"
+        className="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand px-7 py-3.5 text-[15px] font-medium text-white shadow-[0_10px_24px_rgba(89,35,59,0.18)] transition hover:-translate-y-0.5 hover:bg-brand-dark sm:w-auto"
       >
         Send Message
         <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none">

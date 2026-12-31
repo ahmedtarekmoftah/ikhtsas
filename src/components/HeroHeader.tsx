@@ -56,7 +56,7 @@ export default function HeroHeader({ active = "Home" }: { active?: string }) {
                 aria-current={isActive ? "page" : undefined}
                 className={
                   isActive
-                    ? "rounded-full bg-[#B80F2E] px-5 py-2.5 text-[13px] font-semibold text-white shadow-[0_0_24px_rgba(225,29,72,0.45)]"
+                    ? "rounded-full bg-[#59233B] px-5 py-2.5 text-[13px] font-semibold text-white shadow-[0_0_24px_rgba(89,35,59,0.45)]"
                     : "rounded-full px-4 py-2.5 text-[13px] font-medium text-white/75 transition-colors hover:bg-white/10 hover:text-white"
                 }
               >
@@ -95,8 +95,8 @@ export default function HeroHeader({ active = "Home" }: { active?: string }) {
 
       {/* Mobile menu */}
       {menuOpen && (
-        <div className="fixed inset-0 z-[60] overflow-y-auto bg-[linear-gradient(180deg,#2a0712_0%,#4A0515_38%,#1a0208_100%)] xl:hidden">
-          <div className="pointer-events-none absolute -top-24 end-[-4rem] h-64 w-64 rounded-full bg-[#E11D48]/20 blur-[100px]" aria-hidden="true" />
+        <div className="fixed inset-0 z-[60] overflow-y-auto bg-[linear-gradient(180deg,#3a1526_0%,#59233B_42%,#1f0d16_100%)] xl:hidden">
+          <div className="pointer-events-none absolute -top-24 end-[-4rem] h-64 w-64 rounded-full bg-[#59233B]/20 blur-[100px]" aria-hidden="true" />
           <div className="pointer-events-none absolute bottom-16 start-[-3rem] h-52 w-52 rounded-full bg-[#F3E5AB]/10 blur-[90px]" aria-hidden="true" />
 
           <div className="relative flex min-h-full flex-col px-6 pb-8 pt-6 sm:px-8">
@@ -146,7 +146,7 @@ export default function HeroHeader({ active = "Home" }: { active?: string }) {
                   {lang === "en" ? "Get in touch" : "تواصل معنا"}
                 </p>
                 <a href="tel:+97444515215" className="mt-4 inline-flex items-center gap-3 text-[17px] font-medium text-white" dir="ltr">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#B80F2E]/80 text-[#F3E5AB]">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#59233B]/80 text-[#F3E5AB]">
                     <Phone className="h-[18px] w-[18px]" strokeWidth={1.8} />
                   </span>
                   <span className="whitespace-nowrap">+974 4451 5215</span>

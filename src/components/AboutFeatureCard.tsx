@@ -71,7 +71,7 @@ export default function AboutFeatureCard() {
               />
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-y-0 right-0 w-14 bg-[linear-gradient(235deg,#7c1228_48%,transparent_50%)] opacity-90"
+                className="pointer-events-none absolute inset-y-0 right-0 w-14 bg-[linear-gradient(235deg,#59233B_48%,transparent_50%)] opacity-90"
               />
               <div
                 aria-hidden="true"
@@ -82,8 +82,8 @@ export default function AboutFeatureCard() {
             {/* Mission */}
             <div>
               <div className="flex items-center gap-3">
-                <Target className="h-8 w-8 text-[#7c1228]" strokeWidth={1.9} />
-                <h3 className="text-[24px] font-bold tracking-[-0.01em] text-[#7c1228]">
+                <Target className="h-8 w-8 text-[#59233B]" strokeWidth={1.9} />
+                <h3 className="text-[24px] font-bold tracking-[-0.01em] text-[#59233B]">
                   Our Mission
                 </h3>
               </div>
@@ -99,8 +99,8 @@ export default function AboutFeatureCard() {
             {/* Vision */}
             <div className="border-t border-[#D9B8C0] pt-7 lg:border-t-0 lg:pt-0">
               <div className="flex items-center gap-3">
-                <Eye className="h-8 w-8 text-[#7c1228]" strokeWidth={1.9} />
-                <h3 className="text-[24px] font-bold tracking-[-0.01em] text-[#7c1228]">
+                <Eye className="h-8 w-8 text-[#59233B]" strokeWidth={1.9} />
+                <h3 className="text-[24px] font-bold tracking-[-0.01em] text-[#59233B]">
                   Our Vision
                 </h3>
               </div>

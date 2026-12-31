@@ -137,7 +137,7 @@ export default function Home() {
             <p className="mt-5 max-w-[440px] text-[15px] leading-[1.8] text-white/80 sm:text-[16px]">{t("hero.subtitle")}</p>
 
             <div className="mt-7 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5">
-              <Link href="/design" className="group inline-flex items-center justify-center gap-2.5 rounded-full border border-[#ff5c7a]/50 bg-[#C20E32] px-6 py-3.5 text-[13px] font-semibold text-white shadow-[0_0_0_1px_rgba(255,92,122,0.18),0_12px_36px_rgba(194,14,50,0.45)] transition-all duration-300 hover:scale-[1.03] hover:bg-[#E11D48] hover:shadow-[0_0_0_1px_rgba(255,92,122,0.35),0_16px_48px_rgba(225,29,72,0.6)] active:scale-[0.99] sm:px-7">
+              <Link href="/design" className="group inline-flex items-center justify-center gap-2.5 rounded-full border border-[#59233B]/50 bg-[#59233B] px-6 py-3.5 text-[13px] font-semibold text-white shadow-[0_0_0_1px_rgba(89,35,59,0.18),0_12px_36px_rgba(89,35,59,0.45)] transition-all duration-300 hover:scale-[1.03] hover:bg-[#59233B] hover:shadow-[0_0_0_1px_rgba(89,35,59,0.35),0_16px_48px_rgba(89,35,59,0.6)] active:scale-[0.99] sm:px-7">
                 {t("hero.explore")}
                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 rtl:rotate-180" strokeWidth={2.2} />
               </Link>
@@ -157,8 +157,8 @@ export default function Home() {
       <section className="bg-[#F4EFEA] px-5 py-16 text-[#1A1A1A] sm:px-8 sm:py-20 lg:px-12 lg:py-24">
         <div className="mx-auto grid max-w-[1400px] gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:gap-16">
           <div className="relative">
-            <div className="pointer-events-none absolute -start-3 -top-3 h-24 w-24 border-s-[3px] border-t-[3px] border-[#8B0A26] sm:h-32 sm:w-32" />
-            <div className="pointer-events-none absolute -bottom-3 -end-3 h-24 w-24 border-b-[3px] border-e-[3px] border-[#8B0A26] sm:h-32 sm:w-32" />
+            <div className="pointer-events-none absolute -start-3 -top-3 h-24 w-24 border-s-[3px] border-t-[3px] border-[#59233B] sm:h-32 sm:w-32" />
+            <div className="pointer-events-none absolute -bottom-3 -end-3 h-24 w-24 border-b-[3px] border-e-[3px] border-[#59233B] sm:h-32 sm:w-32" />
             <div className="relative aspect-[4/4.8] overflow-hidden rounded-sm bg-[#ddd5cf] sm:aspect-[4/4.2]">
               <Image src="/images/about-detail.jpg" alt={ar ? "تفاصيل تركيب نافذة UPVC" : "UPVC window installation detail"} fill className="object-cover" sizes="(min-width: 1024px) 42vw, 100vw" />
               <div className="absolute inset-0 bg-gradient-to-t from-[#1A0208]/25 via-transparent to-transparent" />
@@ -170,13 +170,13 @@ export default function Home() {
           </div>
 
           <div>
-            <p className="flex items-center gap-4 text-[11px] font-semibold uppercase tracking-[0.25em] text-[#8B0A26] sm:text-xs">
-              <span className="h-px w-8 bg-[#8B0A26]/50" />
+            <p className="flex items-center gap-4 text-[11px] font-semibold uppercase tracking-[0.25em] text-[#59233B] sm:text-xs">
+              <span className="h-px w-8 bg-[#59233B]/50" />
               {t("about.eyebrow")}
             </p>
             <h2 className="mt-5 text-[clamp(2rem,4.5vw,3.8rem)] font-extrabold leading-[1.02] tracking-[-0.04em] text-[#1A1A1A]">
               {ar ? "مصنوعة للراحة." : "Crafted for comfort."}
-              <span className="block text-[#8B0A26]">{ar ? "ومبنية لتدوم." : "Built to last."}</span>
+              <span className="block text-[#59233B]">{ar ? "ومبنية لتدوم." : "Built to last."}</span>
             </h2>
             <p className="mt-6 max-w-[560px] text-[15px] leading-[1.9] text-[#555555] sm:text-[17px]">
               {ar
@@ -187,13 +187,13 @@ export default function Home() {
             <div className="mt-8 space-y-4">
               {checks.map((item) => (
                 <div key={item} className="flex items-start gap-3">
-                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#8B0A26]" strokeWidth={1.8} />
+                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#59233B]" strokeWidth={1.8} />
                   <p className="text-[15px] leading-[1.7] text-[#444]">{item}</p>
                 </div>
               ))}
             </div>
 
-            <Link href="/about" className="group mt-9 inline-flex items-center gap-2.5 rounded-full bg-[#8B0A26] px-7 py-3.5 text-[13px] font-semibold text-white shadow-[0_10px_28px_rgba(139,10,38,0.25)] transition-all hover:-translate-y-0.5 hover:bg-[#A30D2D]">
+            <Link href="/about" className="group mt-9 inline-flex items-center gap-2.5 rounded-full bg-[#59233B] px-7 py-3.5 text-[13px] font-semibold text-white shadow-[0_10px_28px_rgba(89,35,59,0.25)] transition-all hover:-translate-y-0.5 hover:bg-[#59233B]">
               {t("about.cta")}
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1 rtl:rotate-180" strokeWidth={2} />
             </Link>
@@ -246,14 +246,14 @@ export default function Home() {
       <section className="bg-[#FBF7F5] px-5 py-16 text-[#1A1A1A] sm:px-8 sm:py-20 lg:px-12 lg:py-24">
         <div className="mx-auto max-w-[1400px]">
           <div className="mx-auto max-w-[760px] text-center">
-            <p className="inline-flex items-center gap-4 text-[11px] font-semibold uppercase tracking-[0.25em] text-[#8B0A26] sm:text-xs">
-              <span className="h-px w-8 bg-[#8B0A26]/50" />
+            <p className="inline-flex items-center gap-4 text-[11px] font-semibold uppercase tracking-[0.25em] text-[#59233B] sm:text-xs">
+              <span className="h-px w-8 bg-[#59233B]/50" />
               {ar ? "لماذا تختارنا" : "Why Choose Us"}
-              <span className="h-px w-8 bg-[#8B0A26]/50" />
+              <span className="h-px w-8 bg-[#59233B]/50" />
             </p>
             <h2 className="mt-5 text-[clamp(2rem,4.5vw,3.8rem)] font-extrabold leading-[1.02] tracking-[-0.04em] text-[#1A1A1A]">
               {ar ? "جودة تشعر بها،" : "Quality you can feel,"}
-              <span className="block text-[#8B0A26]">{ar ? "كل يوم." : "every day."}</span>
+              <span className="block text-[#59233B]">{ar ? "كل يوم." : "every day."}</span>
             </h2>
             <p className="mx-auto mt-5 max-w-[620px] text-[15px] leading-[1.85] text-[#555555] sm:text-[17px]">
               {ar ? "نجمع بين المواد المميزة والعمل الاحترافي والتصميم المدروس لنقدم حلول UPVC مصممة للحياة في قطر." : "We combine premium materials, expert workmanship, and thoughtful design to deliver UPVC solutions built for life in Qatar."}
@@ -264,8 +264,8 @@ export default function Home() {
             {benefits.map((benefit) => {
               const Icon = benefit.icon;
               return (
-                <div key={benefit.title} className="rounded-2xl border border-[#8B0A26]/10 bg-white p-7 shadow-[0_8px_24px_rgba(53,4,14,0.04)] transition-transform duration-300 hover:-translate-y-1">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#8B0A26]/[0.08] text-[#8B0A26]">
+                <div key={benefit.title} className="rounded-2xl border border-[#59233B]/10 bg-white p-7 shadow-[0_8px_24px_rgba(53,4,14,0.04)] transition-transform duration-300 hover:-translate-y-1">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#59233B]/[0.08] text-[#59233B]">
                     <Icon className="h-6 w-6" strokeWidth={1.7} />
                   </span>
                   <h3 className="mt-5 text-[19px] font-bold tracking-[-0.01em] text-[#1A1A1A]">{benefit.title}</h3>
@@ -323,7 +323,7 @@ export default function Home() {
 
       {/* CTA */}
       <section className="relative overflow-hidden bg-[linear-gradient(135deg,#4A0515_0%,#1F0209_100%)] px-5 py-16 sm:px-8 sm:py-20 lg:px-12">
-        <div aria-hidden="true" className="pointer-events-none absolute -right-20 top-0 h-72 w-72 rounded-full bg-[#E11D48]/20 blur-[100px]" />
+        <div aria-hidden="true" className="pointer-events-none absolute -right-20 top-0 h-72 w-72 rounded-full bg-[#59233B]/20 blur-[100px]" />
         <div aria-hidden="true" className="pointer-events-none absolute -left-16 bottom-0 h-64 w-64 rounded-full bg-[#F3E5AB]/10 blur-[100px]" />
         <div className="relative mx-auto flex max-w-[1400px] flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
           <div className="max-w-[760px]">
@@ -335,7 +335,7 @@ export default function Home() {
             <p className="mt-5 max-w-[560px] text-[15px] leading-[1.85] text-white/75 sm:text-[17px]">{t("cta.subtitle")}</p>
           </div>
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-            <Link href="/contact" className="group inline-flex items-center justify-center gap-2.5 rounded-full border border-[#ff5c7a]/50 bg-[#C20E32] px-7 py-4 text-sm font-semibold text-white shadow-[0_12px_36px_rgba(194,14,50,0.35)] transition-all hover:scale-[1.02] hover:bg-[#E11D48]">
+            <Link href="/contact" className="group inline-flex items-center justify-center gap-2.5 rounded-full border border-[#59233B]/50 bg-[#59233B] px-7 py-4 text-sm font-semibold text-white shadow-[0_12px_36px_rgba(89,35,59,0.35)] transition-all hover:scale-[1.02] hover:bg-[#59233B]">
               {t("cta.button")}
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1 rtl:rotate-180" strokeWidth={2.2} />
             </Link>

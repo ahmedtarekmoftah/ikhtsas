@@ -9,7 +9,7 @@ export default function CtaSection() {
   const ar = lang === "ar";
   return (
     <section className="relative overflow-hidden bg-[linear-gradient(135deg,#4A0515_0%,#1F0209_100%)] px-5 py-16 sm:px-8 sm:py-20 lg:px-12">
-      <div aria-hidden="true" className="pointer-events-none absolute -right-16 top-0 h-72 w-72 rounded-full bg-[#E11D48]/20 blur-[100px]" />
+      <div aria-hidden="true" className="pointer-events-none absolute -right-16 top-0 h-72 w-72 rounded-full bg-[#59233B]/20 blur-[100px]" />
       <div aria-hidden="true" className="pointer-events-none absolute -left-12 bottom-0 h-56 w-56 rounded-full bg-[#F3E5AB]/10 blur-[90px]" />
       <div className="relative mx-auto flex max-w-[1400px] flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
         <div className="max-w-[720px]">
@@ -27,7 +27,7 @@ export default function CtaSection() {
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
           <Link
             href="/contact"
-            className="group inline-flex items-center justify-center gap-2.5 rounded-full bg-[#C20E32] px-7 py-4 text-sm font-semibold text-white shadow-[0_12px_36px_rgba(194,14,50,0.35)] transition-all hover:scale-[1.02] hover:bg-[#E11D48]"
+            className="group inline-flex items-center justify-center gap-2.5 rounded-full bg-[#59233B] px-7 py-4 text-sm font-semibold text-white shadow-[0_12px_36px_rgba(89,35,59,0.35)] transition-all hover:scale-[1.02] hover:bg-[#59233B]"
           >
             {t("cta.button")}
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1 rtl:rotate-180" strokeWidth={2.2} />

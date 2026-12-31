@@ -287,11 +287,11 @@ export default function DesignPage() {
                       }}
                       className="flex items-center gap-4 px-4 py-4 text-start transition-colors hover:bg-black/[0.02] sm:px-5"
                     >
-                      <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full ${active ? "bg-[#8B0A26] text-white" : "bg-[#8B0A26]/10 text-[#7c1228]"}`}>
+                      <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full ${active ? "bg-[#59233B] text-white" : "bg-[#59233B]/10 text-[#59233B]"}`}>
                         <Icon className="h-5 w-5" strokeWidth={1.8} />
                       </span>
                       <span>
-                        <span className="block text-[12px] font-semibold tracking-[0.04em] text-[#8B0A26]/80">{s.num}</span>
+                        <span className="block text-[12px] font-semibold tracking-[0.04em] text-[#59233B]/80">{s.num}</span>
                         <span className="mt-0.5 block text-[15px] font-semibold leading-tight text-[#2a2325]">{s.title}</span>
                       </span>
                     </button>
@@ -303,7 +303,7 @@ export default function DesignPage() {
             <button
               type="button"
               onClick={scrollToConfigurator}
-              className="group mt-9 inline-flex items-center gap-3 rounded-full border border-[#ff6a7f]/40 bg-[linear-gradient(180deg,#d81b3f_0%,#a40f2a_100%)] px-8 py-4 text-[15px] font-semibold text-white shadow-[0_14px_34px_rgba(184,15,46,0.42)] transition-all hover:-translate-y-0.5 hover:shadow-[0_18px_42px_rgba(184,15,46,0.55)]"
+              className="group mt-9 inline-flex items-center gap-3 rounded-full border border-[#59233B]/40 bg-[linear-gradient(180deg,#59233B_0%,#59233B_100%)] px-8 py-4 text-[15px] font-semibold text-white shadow-[0_14px_34px_rgba(89,35,59,0.42)] transition-all hover:-translate-y-0.5 hover:shadow-[0_18px_42px_rgba(89,35,59,0.55)]"
             >
               {t("design.start")}
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1 rtl:rotate-180" strokeWidth={2.2} />
@@ -315,13 +315,13 @@ export default function DesignPage() {
       <section id="configurator" className="bg-[#F7F3F1] px-5 py-16 text-[#1A1A1A] sm:px-8 sm:py-20 lg:px-12 lg:py-24">
         <div className="mx-auto w-full max-w-none">
           <div className="max-w-[700px]">
-            <p className="flex items-center gap-4 text-[11px] font-semibold uppercase tracking-[0.25em] text-[#8B0A26] sm:text-xs">
-              <span className="h-px w-8 bg-[#8B0A26]/50" />
+            <p className="flex items-center gap-4 text-[11px] font-semibold uppercase tracking-[0.25em] text-[#59233B] sm:text-xs">
+              <span className="h-px w-8 bg-[#59233B]/50" />
               {t("design.configEyebrow")}
             </p>
             <h2 className="mt-5 text-[clamp(2rem,4.5vw,3.6rem)] font-extrabold leading-[1.03] tracking-[-0.04em] text-[#1A1A1A]">
               {t("design.configTitle")}
-              <span className="block text-[#8B0A26]">{t("design.configTitle2")}</span>
+              <span className="block text-[#59233B]">{t("design.configTitle2")}</span>
             </h2>
           </div>
 
@@ -337,7 +337,7 @@ export default function DesignPage() {
                           key={c.id}
                           type="button"
                           onClick={() => onCategoryChange(c.id)}
-                          className={`rounded-full border px-4 py-2.5 text-[14px] transition ${category === c.id ? "border-[#8B0A26] bg-[#8B0A26] text-white" : "border-[#ddd3d6] text-[#2a2728] hover:border-[#8B0A26]/40 hover:text-[#8B0A26]"}`}
+                          className={`rounded-full border px-4 py-2.5 text-[14px] transition ${category === c.id ? "border-[#59233B] bg-[#59233B] text-white" : "border-[#ddd3d6] text-[#2a2728] hover:border-[#59233B]/40 hover:text-[#59233B]"}`}
                         >
                           {ar ? c.labelAr : c.labelEn}
                         </button>
@@ -353,7 +353,7 @@ export default function DesignPage() {
                           key={opt.value}
                           type="button"
                           onClick={() => onTypeChange(opt.value)}
-                          className={`rounded-full border px-4 py-2.5 text-[14px] transition ${selectedType.value === opt.value ? "border-[#8B0A26] bg-[#8B0A26] text-white" : "border-[#ddd3d6] text-[#2a2728] hover:border-[#8B0A26]/40 hover:text-[#8B0A26]"}`}
+                          className={`rounded-full border px-4 py-2.5 text-[14px] transition ${selectedType.value === opt.value ? "border-[#59233B] bg-[#59233B] text-white" : "border-[#ddd3d6] text-[#2a2728] hover:border-[#59233B]/40 hover:text-[#59233B]"}`}
                         >
                           {ar ? opt.labelAr : opt.labelEn}
                         </button>
@@ -371,8 +371,8 @@ export default function DesignPage() {
                           onClick={() => setColorName(c.name)}
                           className={`inline-flex items-center gap-2.5 rounded-full border px-4 py-2.5 text-[14px] transition ${
                             selectedColor.name === c.name
-                              ? "border-[#8B0A26] bg-[#8B0A26]/5 font-medium text-[#8B0A26]"
-                              : "border-[#ddd3d6] text-[#2a2728] hover:border-[#8B0A26]/40"
+                              ? "border-[#59233B] bg-[#59233B]/5 font-medium text-[#59233B]"
+                              : "border-[#ddd3d6] text-[#2a2728] hover:border-[#59233B]/40"
                           }`}
                         >
                           <span className="h-5 w-5 rounded-full border border-black/10" style={{ background: c.swatch }} />
@@ -392,7 +392,7 @@ export default function DesignPage() {
                             key={option.value}
                             type="button"
                             onClick={() => setSizeValue(option.value)}
-                            className={`rounded-[1rem] border px-4 py-3 text-start transition ${selected ? "border-[#8B0A26] bg-[#8B0A26] text-white" : "border-[#ddd3d6] text-[#2a2728] hover:border-[#8B0A26]/40 hover:text-[#8B0A26]"}`}
+                            className={`rounded-[1rem] border px-4 py-3 text-start transition ${selected ? "border-[#59233B] bg-[#59233B] text-white" : "border-[#ddd3d6] text-[#2a2728] hover:border-[#59233B]/40 hover:text-[#59233B]"}`}
                           >
                             <span className="block text-[14px] font-medium">{ar ? option.labelAr : option.labelEn}</span>
                             {(option.noteEn || option.noteAr) && (
@@ -408,7 +408,7 @@ export default function DesignPage() {
                 </div>
 
                 <div className="mt-8 border-t border-[#eee6e8] pt-6">
-                  <Link href="/contact" className="inline-flex items-center gap-2 rounded-full bg-[#8B0A26] px-7 py-3.5 text-[14px] font-semibold text-white transition hover:bg-[#A30D2D]">
+                  <Link href="/contact" className="inline-flex items-center gap-2 rounded-full bg-[#59233B] px-7 py-3.5 text-[14px] font-semibold text-white transition hover:bg-[#59233B]">
                     {t("design.request")}
                     <ArrowRight className="h-4 w-4 rtl:rotate-180" strokeWidth={2} />
                   </Link>

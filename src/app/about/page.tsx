@@ -80,19 +80,19 @@ export default function AboutPage() {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#1A0208]/35 via-transparent to-transparent" />
             <div className="absolute bottom-6 start-6 rounded-2xl bg-white/92 px-5 py-4 shadow-[0_12px_28px_rgba(0,0,0,0.16)] backdrop-blur-sm">
-              <p className="text-[34px] font-extrabold leading-none tracking-[-0.04em] text-[#8B0A26]">16<span className="text-[#D4A24C]">+</span></p>
+              <p className="text-[34px] font-extrabold leading-none tracking-[-0.04em] text-[#59233B]">16<span className="text-[#D4A24C]">+</span></p>
               <p className="mt-1 text-[12px] font-semibold uppercase tracking-[0.18em] text-[#5f5a5c]">{ar ? "عاماً من الخبرة" : "Years of experience"}</p>
             </div>
           </div>
 
           <div>
-            <p className="flex items-center gap-4 text-[11px] font-semibold uppercase tracking-[0.25em] text-[#8B0A26] sm:text-xs">
-              <span className="h-px w-8 bg-[#8B0A26]/50" />
+            <p className="flex items-center gap-4 text-[11px] font-semibold uppercase tracking-[0.25em] text-[#59233B] sm:text-xs">
+              <span className="h-px w-8 bg-[#59233B]/50" />
               {ar ? "لماذا يثق بنا العملاء" : "Why clients trust us"}
             </p>
             <h2 className="mt-5 text-[clamp(2rem,4.4vw,3.5rem)] font-extrabold leading-[1.05] tracking-[-0.04em] text-[#1A1A1A]">
               {ar ? "خبرة وجودة" : "Experience & quality"}
-              <span className="block text-[#8B0A26]">{ar ? "تبني الثقة." : "you can rely on."}</span>
+              <span className="block text-[#59233B]">{ar ? "تبني الثقة." : "you can rely on."}</span>
             </h2>
             <p className="mt-5 max-w-[560px] text-[16px] leading-[1.9] text-[#555555] sm:text-[17px]">
               {ar
@@ -101,8 +101,8 @@ export default function AboutPage() {
             </p>
 
             <div className="mt-9 space-y-5">
-              <div className="flex items-start gap-4 border-b border-[#8B0A26]/10 pb-5">
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#8B0A26]/[0.08] text-[#8B0A26]">
+              <div className="flex items-start gap-4 border-b border-[#59233B]/10 pb-5">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#59233B]/[0.08] text-[#59233B]">
                   <Award className="h-6 w-6" strokeWidth={1.7} />
                 </span>
                 <div>
@@ -110,8 +110,8 @@ export default function AboutPage() {
                   <p className="mt-1 text-[15px] leading-[1.75] text-[#5d585a]">{ar ? "أكثر من 16 عامًا في السوق القطري." : "More than 16 years in the Qatar market."}</p>
                 </div>
               </div>
-              <div className="flex items-start gap-4 border-b border-[#8B0A26]/10 pb-5">
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#8B0A26]/[0.08] text-[#8B0A26]">
+              <div className="flex items-start gap-4 border-b border-[#59233B]/10 pb-5">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#59233B]/[0.08] text-[#59233B]">
                   <BadgeCheck className="h-6 w-6" strokeWidth={1.7} />
                 </span>
                 <div>
@@ -120,7 +120,7 @@ export default function AboutPage() {
                 </div>
               </div>
               <div className="flex items-start gap-4">
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#8B0A26]/[0.08] text-[#8B0A26]">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#59233B]/[0.08] text-[#59233B]">
                   <Handshake className="h-6 w-6" strokeWidth={1.7} />
                 </span>
                 <div>
@@ -138,18 +138,18 @@ export default function AboutPage() {
         <div className="mx-auto max-w-[1400px]">
           <div className="grid gap-10 lg:grid-cols-[0.42fr_0.58fr] lg:items-start lg:gap-14">
             <div>
-              <p className="flex items-center gap-4 text-[11px] font-semibold uppercase tracking-[0.25em] text-[#8B0A26] sm:text-xs">
-                <span className="h-px w-8 bg-[#8B0A26]/50" />
+              <p className="flex items-center gap-4 text-[11px] font-semibold uppercase tracking-[0.25em] text-[#59233B] sm:text-xs">
+                <span className="h-px w-8 bg-[#59233B]/50" />
                 {t("aboutPage.valuesEyebrow")}
               </p>
               <h2 className="mt-5 text-[clamp(2rem,4.5vw,3.6rem)] font-extrabold leading-[1.05] tracking-[-0.04em] text-[#1A1A1A]">
                 {t("aboutPage.valuesTitle")}
-                <span className="block text-[#8B0A26]">{t("aboutPage.valuesTitle2")}</span>
+                <span className="block text-[#59233B]">{t("aboutPage.valuesTitle2")}</span>
               </h2>
               <p className="mt-6 max-w-[420px] text-[16px] leading-[1.9] text-[#555555] sm:text-[17px]">
                 {t("aboutPage.valuesText")}
               </p>
-              <div className="mt-8 h-px w-24 bg-[#8B0A26]/25" />
+              <div className="mt-8 h-px w-24 bg-[#59233B]/25" />
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2">
@@ -158,13 +158,13 @@ export default function AboutPage() {
                 return (
                   <div
                     key={item.title}
-                    className="group rounded-[1.5rem] border border-[#8B0A26]/10 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_14px_34px_rgba(53,4,14,0.08)]"
+                    className="group rounded-[1.5rem] border border-[#59233B]/10 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_14px_34px_rgba(53,4,14,0.08)]"
                   >
                     <div className="flex items-start justify-between gap-4">
-                      <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#8B0A26] text-white shadow-[0_8px_18px_rgba(139,10,38,0.18)]">
+                      <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#59233B] text-white shadow-[0_8px_18px_rgba(89,35,59,0.18)]">
                         <Icon className="h-5 w-5" strokeWidth={1.8} />
                       </span>
-                      <span className="font-mono text-[12px] tracking-[0.16em] text-[#8B0A26]/45">0{i + 1}</span>
+                      <span className="font-mono text-[12px] tracking-[0.16em] text-[#59233B]/45">0{i + 1}</span>
                     </div>
                     <h3 className="mt-5 text-[20px] font-bold tracking-[-0.01em] text-[#1A1A1A]">{item.title}</h3>
                     <p className="mt-2 text-[15px] leading-[1.8] text-[#5d585a]">{item.text}</p>
@@ -179,7 +179,7 @@ export default function AboutPage() {
       {/* MISSION / VISION */}
       <section className="relative overflow-hidden bg-[#35040e] px-5 py-16 text-white sm:px-8 sm:py-20 lg:px-12 lg:py-24">
         <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-          <div className="absolute -left-20 top-10 h-64 w-64 rounded-full bg-[#E11D48]/15 blur-[100px]" />
+          <div className="absolute -left-20 top-10 h-64 w-64 rounded-full bg-[#59233B]/15 blur-[100px]" />
           <div className="absolute right-0 top-0 h-full w-[28%] bg-white/[0.03]" />
         </div>
 
@@ -249,19 +249,19 @@ export default function AboutPage() {
       {/* CTA */}
       <section className="bg-white px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24">
         <div className="mx-auto max-w-[1400px]">
-          <div className="relative overflow-hidden rounded-[2rem] border border-[#8B0A26]/10 bg-[#FBF7F5] px-6 py-10 sm:px-10 sm:py-12 lg:px-14 lg:py-14">
-            <div className="pointer-events-none absolute -end-16 -top-16 h-56 w-56 rounded-full bg-[#8B0A26]/[0.05]" aria-hidden="true" />
+          <div className="relative overflow-hidden rounded-[2rem] border border-[#59233B]/10 bg-[#FBF7F5] px-6 py-10 sm:px-10 sm:py-12 lg:px-14 lg:py-14">
+            <div className="pointer-events-none absolute -end-16 -top-16 h-56 w-56 rounded-full bg-[#59233B]/[0.05]" aria-hidden="true" />
             <div className="pointer-events-none absolute -bottom-10 start-10 h-32 w-32 rounded-full bg-[#F3E5AB]/40 blur-2xl" aria-hidden="true" />
 
             <div className="relative grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end lg:gap-10">
               <div className="max-w-[760px]">
-                <p className="flex items-center gap-4 text-[11px] font-semibold uppercase tracking-[0.25em] text-[#8B0A26] sm:text-xs">
-                  <span className="h-px w-8 bg-[#8B0A26]/50" />
+                <p className="flex items-center gap-4 text-[11px] font-semibold uppercase tracking-[0.25em] text-[#59233B] sm:text-xs">
+                  <span className="h-px w-8 bg-[#59233B]/50" />
                   {ar ? "ابدأ مشروعك معنا" : "Start your project with us"}
                 </p>
                 <h2 className="mt-5 text-[clamp(2rem,4.8vw,3.8rem)] font-extrabold leading-[1.05] tracking-[-0.04em] text-[#1A1A1A]">
                   {ar ? "جاهز لتحويل مساحتك؟" : "Ready to transform your space?"}
-                  <span className="block text-[#8B0A26]">{ar ? "دعنا نساعدك." : "Let us help."}</span>
+                  <span className="block text-[#59233B]">{ar ? "دعنا نساعدك." : "Let us help."}</span>
                 </h2>
                 <p className="mt-5 max-w-[560px] text-[16px] leading-[1.9] text-[#555555] sm:text-[17px]">
                   {t("aboutPage.ctaText")}
@@ -271,17 +271,17 @@ export default function AboutPage() {
               <div className="flex flex-col gap-4 sm:flex-row lg:flex-col lg:items-stretch">
                 <Link
                   href="/contact"
-                  className="group inline-flex items-center justify-center gap-3 rounded-full bg-[#8B0A26] px-8 py-4 text-[15px] font-semibold text-white shadow-[0_12px_28px_rgba(139,10,38,0.22)] transition-all hover:-translate-y-0.5 hover:bg-[#A30D2D]"
+                  className="group inline-flex items-center justify-center gap-3 rounded-full bg-[#59233B] px-8 py-4 text-[15px] font-semibold text-white shadow-[0_12px_28px_rgba(89,35,59,0.22)] transition-all hover:-translate-y-0.5 hover:bg-[#59233B]"
                 >
                   {t("cta.button")}
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1 rtl:rotate-180" strokeWidth={2.2} />
                 </Link>
                 <a
                   href="tel:+97444515215"
-                  className="inline-flex items-center justify-center gap-3 rounded-full border border-[#8B0A26]/20 bg-white px-8 py-4 text-[15px] font-semibold text-[#1A1A1A] transition-colors hover:border-[#8B0A26]/40"
+                  className="inline-flex items-center justify-center gap-3 rounded-full border border-[#59233B]/20 bg-white px-8 py-4 text-[15px] font-semibold text-[#1A1A1A] transition-colors hover:border-[#59233B]/40"
                   dir="ltr"
                 >
-                  <Phone className="h-4 w-4 text-[#8B0A26]" strokeWidth={1.8} />
+                  <Phone className="h-4 w-4 text-[#59233B]" strokeWidth={1.8} />
                   +974 4451 5215
                 </a>
               </div>

@@ -106,7 +106,7 @@ export async function POST(request: Request) {
         <td align="center">
           <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:680px;background-color:#ffffff;border-radius:24px;overflow:hidden;box-shadow:0 10px 30px rgba(53,4,14,0.08);">
             <tr>
-              <td style="background:linear-gradient(135deg,#4A0515 0%,#7a1030 55%,#a40f2a 100%);padding:36px 32px 30px 32px;">
+              <td style="background:linear-gradient(135deg,#4A0515 0%,#59233B 55%,#59233B 100%);padding:36px 32px 30px 32px;">
                 <p style="margin:0 0 10px 0;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#f3e5ab;font-weight:700;">Al Ikhtisas Al Ouroby</p>
                 <h1 style="margin:0;font-size:30px;line-height:1.15;color:#ffffff;font-weight:700;">New Website Inquiry</h1>
                 <p style="margin:14px 0 0 0;font-size:15px;line-height:1.7;color:rgba(255,255,255,0.82);">You received a new message from the contact form on your website.</p>
@@ -117,16 +117,16 @@ export async function POST(request: Request) {
               <td style="padding:28px 32px 8px 32px;">
                 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:separate;border-spacing:0 12px;">
                   <tr>
-                    <td style="width:160px;padding:16px 18px;background:#fbf7f6;border:1px solid #eadfe1;border-radius:14px;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#8B0A26;font-weight:700;vertical-align:top;">Full Name</td>
+                    <td style="width:160px;padding:16px 18px;background:#fbf7f6;border:1px solid #eadfe1;border-radius:14px;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#59233B;font-weight:700;vertical-align:top;">Full Name</td>
                     <td style="padding:16px 18px;background:#ffffff;border:1px solid #eadfe1;border-radius:14px;font-size:16px;color:#1f1d1e;vertical-align:top;">${safeName}</td>
                   </tr>
                   <tr>
-                    <td style="width:160px;padding:16px 18px;background:#fbf7f6;border:1px solid #eadfe1;border-radius:14px;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#8B0A26;font-weight:700;vertical-align:top;">Phone</td>
+                    <td style="width:160px;padding:16px 18px;background:#fbf7f6;border:1px solid #eadfe1;border-radius:14px;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#59233B;font-weight:700;vertical-align:top;">Phone</td>
                     <td style="padding:16px 18px;background:#ffffff;border:1px solid #eadfe1;border-radius:14px;font-size:16px;color:#1f1d1e;vertical-align:top;">${safePhone}</td>
                   </tr>
                   <tr>
-                    <td style="width:160px;padding:16px 18px;background:#fbf7f6;border:1px solid #eadfe1;border-radius:14px;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#8B0A26;font-weight:700;vertical-align:top;">Email</td>
-                    <td style="padding:16px 18px;background:#ffffff;border:1px solid #eadfe1;border-radius:14px;font-size:16px;color:#1f1d1e;vertical-align:top;"><a href="mailto:${safeEmail}" style="color:#8B0A26;text-decoration:none;">${safeEmail}</a></td>
+                    <td style="width:160px;padding:16px 18px;background:#fbf7f6;border:1px solid #eadfe1;border-radius:14px;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#59233B;font-weight:700;vertical-align:top;">Email</td>
+                    <td style="padding:16px 18px;background:#ffffff;border:1px solid #eadfe1;border-radius:14px;font-size:16px;color:#1f1d1e;vertical-align:top;"><a href="mailto:${safeEmail}" style="color:#59233B;text-decoration:none;">${safeEmail}</a></td>
                   </tr>
                 </table>
               </td>
@@ -135,7 +135,7 @@ export async function POST(request: Request) {
             <tr>
               <td style="padding:8px 32px 32px 32px;">
                 <div style="border:1px solid #eadfe1;border-radius:18px;overflow:hidden;">
-                  <div style="padding:14px 18px;background:#fbf7f6;border-bottom:1px solid #eadfe1;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#8B0A26;font-weight:700;">Message</div>
+                  <div style="padding:14px 18px;background:#fbf7f6;border-bottom:1px solid #eadfe1;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#59233B;font-weight:700;">Message</div>
                   <div style="padding:22px 18px;background:#ffffff;font-size:16px;line-height:1.8;color:#2a2728;">${safeMessage}</div>
                 </div>
               </td>
@@ -147,7 +147,7 @@ export async function POST(request: Request) {
                   <tr>
                     <td style="padding-top:18px;border-top:1px solid #ece3e5;">
                       <p style="margin:0;font-size:13px;line-height:1.7;color:#6d6769;">Submitted: ${escapeHtml(submittedAt)} (Qatar time)</p>
-                      <p style="margin:8px 0 0 0;font-size:13px;line-height:1.7;color:#6d6769;">You can reply directly to this email to contact <span style="color:#8B0A26;font-weight:600;">${safeName}</span>.</p>
+                      <p style="margin:8px 0 0 0;font-size:13px;line-height:1.7;color:#6d6769;">You can reply directly to this email to contact <span style="color:#59233B;font-weight:600;">${safeName}</span>.</p>
                     </td>
                   </tr>
                 </table>

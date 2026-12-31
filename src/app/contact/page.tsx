@@ -174,7 +174,7 @@ export default function ContactPage() {
             <div className="rounded-[1.75rem] border border-white/45 bg-[#f6f1ef]/92 p-5 shadow-[0_24px_70px_rgba(20,2,8,0.28)] backdrop-blur-xl sm:p-7">
               {sent ? (
                 <div className="flex min-h-[340px] flex-col items-center justify-center text-center">
-                  <span className="flex h-14 w-14 items-center justify-center rounded-full bg-[#8B0A26]/10 text-[#8B0A26]">
+                  <span className="flex h-14 w-14 items-center justify-center rounded-full bg-[#59233B]/10 text-[#59233B]">
                     <ArrowRight className="h-6 w-6 -rotate-45" strokeWidth={1.8} />
                   </span>
                   <h2 className="mt-5 text-[26px] font-bold tracking-[-0.02em] text-[#1A1A1A]">
@@ -186,7 +186,7 @@ export default function ContactPage() {
                   <button
                     type="button"
                     onClick={() => { setSent(false); setError(""); setFieldErrors({}); }}
-                    className="mt-7 rounded-full border border-[#8B0A26]/30 px-5 py-2.5 text-[13px] font-semibold text-[#8B0A26] transition hover:bg-[#8B0A26] hover:text-white"
+                    className="mt-7 rounded-full border border-[#59233B]/30 px-5 py-2.5 text-[13px] font-semibold text-[#59233B] transition hover:bg-[#59233B] hover:text-white"
                   >
                     {t("contact.sendAnother")}
                   </button>
@@ -205,13 +205,13 @@ export default function ContactPage() {
                       rows={5}
                       placeholder={t("contact.message")}
                       onChange={() => clearFieldError("message")}
-                      className={`w-full resize-y rounded-[1rem] border bg-[#efebea] px-5 py-4 text-[15px] text-[#2a2728] outline-none transition placeholder:text-[#7a7576] focus:bg-white ${fieldErrors.message ? "border-[#d94a5a] focus:border-[#d94a5a]" : "border-[#e3dcda] focus:border-[#8B0A26]/40"}`}
+                      className={`w-full resize-y rounded-[1rem] border bg-[#efebea] px-5 py-4 text-[15px] text-[#2a2728] outline-none transition placeholder:text-[#7a7576] focus:bg-white ${fieldErrors.message ? "border-[#59233B] focus:border-[#59233B]" : "border-[#e3dcda] focus:border-[#59233B]/40"}`}
                     />
-                    {fieldErrors.message ? <p className="mt-2 text-[13px] font-medium text-[#c73b4d]">{fieldErrors.message}</p> : null}
+                    {fieldErrors.message ? <p className="mt-2 text-[13px] font-medium text-[#59233B]">{fieldErrors.message}</p> : null}
                   </label>
 
                   {error ? (
-                    <div className="rounded-[1rem] border border-[#f0cfd3] bg-[#fff5f6] px-4 py-3 text-[14px] leading-[1.7] text-[#b03042]">
+                    <div className="rounded-[1rem] border border-[#f0cfd3] bg-[#fff5f6] px-4 py-3 text-[14px] leading-[1.7] text-[#59233B]">
                       {error}
                     </div>
                   ) : null}
@@ -220,7 +220,7 @@ export default function ContactPage() {
                     <button
                       type="submit"
                       disabled={sending}
-                      className="group inline-flex items-center gap-3 rounded-full border border-[#ff6a7f]/35 bg-[linear-gradient(180deg,#d81b3f_0%,#a40f2a_100%)] px-7 py-3.5 text-[15px] font-semibold text-white shadow-[0_14px_34px_rgba(184,15,46,0.38)] transition-all hover:-translate-y-0.5 hover:shadow-[0_18px_42px_rgba(184,15,46,0.5)] disabled:cursor-not-allowed disabled:opacity-70"
+                      className="group inline-flex items-center gap-3 rounded-full border border-[#59233B]/35 bg-[linear-gradient(180deg,#59233B_0%,#59233B_100%)] px-7 py-3.5 text-[15px] font-semibold text-white shadow-[0_14px_34px_rgba(89,35,59,0.38)] transition-all hover:-translate-y-0.5 hover:shadow-[0_18px_42px_rgba(89,35,59,0.5)] disabled:cursor-not-allowed disabled:opacity-70"
                     >
                       {sending ? (ar ? "جارٍ الإرسال..." : "Sending...") : t("contact.send")}
                       <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1 rtl:rotate-180" strokeWidth={2.1} />
@@ -262,9 +262,9 @@ function Field({
         name={name}
         placeholder={placeholder}
         onChange={onChange}
-        className={`w-full rounded-full border bg-[#efebea] px-5 py-4 text-[15px] text-[#2a2728] outline-none transition placeholder:text-[#7a7576] focus:bg-white ${error ? "border-[#d94a5a] focus:border-[#d94a5a]" : "border-[#e3dcda] focus:border-[#8B0A26]/40"}`}
+        className={`w-full rounded-full border bg-[#efebea] px-5 py-4 text-[15px] text-[#2a2728] outline-none transition placeholder:text-[#7a7576] focus:bg-white ${error ? "border-[#59233B] focus:border-[#59233B]" : "border-[#e3dcda] focus:border-[#59233B]/40"}`}
       />
-      {error ? <p className="mt-2 text-[13px] font-medium text-[#c73b4d]">{error}</p> : null}
+      {error ? <p className="mt-2 text-[13px] font-medium text-[#59233B]">{error}</p> : null}
     </label>
   );
 }
