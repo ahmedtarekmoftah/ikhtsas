@@ -22,7 +22,7 @@ export default function ContactPage() {
 
   const contactItems = [
     { icon: Phone, key: "contact.phone", value: "+974 4451 5215", href: "tel:+97444515215" },
-    { icon: Mail, key: "contact.email", value: "info@euro-upvc.qa", href: "mailto:info@euro-upvc.qa" },
+    { icon: Mail, key: "contact.email", value: "sales@euroupvc.com", href: "mailto:sales@euroupvc.com" },
     { icon: MapPin, key: "contact.location", value: ar ? "الدوحة، قطر" : "Doha, Qatar", href: undefined },
   ];
 
