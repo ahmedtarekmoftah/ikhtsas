@@ -5,7 +5,6 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
-  ArrowUpRight,
   CheckCircle2,
   Clock3,
   Gem,
@@ -231,10 +230,6 @@ export default function Home() {
                 <div className="absolute inset-x-0 bottom-0 p-6 sm:p-7">
                   <h3 className="text-[24px] font-bold tracking-[-0.02em] text-white">{item.title}</h3>
                   <p className="mt-3 max-w-[320px] text-[14px] leading-[1.75] text-white/75">{item.description}</p>
-                  <div className="mt-5 inline-flex items-center gap-2 text-[13px] font-semibold text-[#F3E5AB]">
-                    {t("solutions.learn")}
-                    <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 rtl:scale-x-[-1]" />
-                  </div>
                 </div>
               </article>
             ))}

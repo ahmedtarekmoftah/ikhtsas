@@ -113,7 +113,7 @@ const en: Dict = {
 
   "design.eyebrow": "Design Your Own",
   "design.title": "Customize Your",
-  "design.title2": "Window or Door",
+  "design.title2": "Door",
   "design.text": "Choose the type, style, color, and dimensions, and get a real-time preview of your design.",
   "design.start": "Start Designing",
   "design.configEyebrow": "Build your design",
@@ -239,7 +239,7 @@ const ar: Dict = {
 
   "design.eyebrow": "صمم بنفسك",
   "design.title": "خصص",
-  "design.title2": "نافذتك أو بابك",
+  "design.title2": "بابك",
   "design.text": "اختر النوع والتصميم واللون والأبعاد، واحصل على معاينة فورية لتصميمك.",
   "design.start": "ابدأ التصميم",
   "design.configEyebrow": "ابنِ تصميمك",

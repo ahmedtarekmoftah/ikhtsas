@@ -250,7 +250,7 @@ export default function DesignPage() {
             <div className="relative h-[40svh] w-full min-h-[360px] sm:h-[62svh] lg:h-[90svh]">
               <Image
                 src="/design-hero.webp"
-                alt="Modern UPVC window showcase"
+                alt="Modern UPVC door showcase"
                 fill
                 priority
                 unoptimized
